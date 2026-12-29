@@ -11,9 +11,9 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT, HERE = ROOT / "assets", ROOT / "scripts"
 STAR = "#ffffff"
-DAY = dict(NAVY="#0f2340", BLUE="#2f7fe0", DEEP="#1b5fb0", SOFT="#2f4a6d", WIRE="#8fc1f2", WHITE="#ffffff", SHADE="#1b5fb0", PALE="#c4dff8", GRID="#b5d7f7", MIST="#ffffff", GLINT="#8fd0ff", INVERT="#ffffff",
+DAY = dict(NAVY="#0f2340", BLUE="#2f7fe0", DEEP="#1b5fb0", SOFT="#2f4a6d", WIRE="#8fc1f2", WHITE="#ffffff", SHADE="#1b5fb0", PALE="#c4dff8", GRID="#b5d7f7", MIST="#ffffff", GLINT="#8fd0ff", INVERT="#ffffff", SHIRT="#2f7fe0", SLEEVE="#1f66bf", PANTS="#22406b", CHAIR="#6fa9e6", DESK="#ffffff", CASE="#0f2340", CUP="#ffffff", VOICE="#2f7fe0",
            RAMP=["#9ccdfb", "#68b1f7", "#2f7fe0", "#1d5cb0", "#0f2340"], SKY=["#f3f9ff", "#cfe7fe", "#9dcdfb", "#97e4fb", "#6fb2f3"], SUFFIX="")
-NIGHT = dict(NAVY="#f2f8ff", BLUE="#62b0ff", DEEP="#a5d3ff", SOFT="#c3d8f2", WIRE="#4877b5", WHITE="#274b85", SHADE="#040b1d", PALE="#3a5c92", GRID="#27467c", MIST="#4d78b6", GLINT="#5cb8ff", INVERT="#0f2340",
+NIGHT = dict(NAVY="#f2f8ff", BLUE="#62b0ff", DEEP="#a5d3ff", SOFT="#c3d8f2", WIRE="#4877b5", WHITE="#274b85", SHADE="#040b1d", PALE="#3a5c92", GRID="#27467c", MIST="#4d78b6", GLINT="#5cb8ff", INVERT="#0f2340", SHIRT="#e4f0ff", SLEEVE="#bcd8f7", PANTS="#7fa6dc", CHAIR="#3f6db3", DESK="#a9c9f0", CASE="#dbeaff", CUP="#e4f0ff", VOICE="#2f7fe0",
              RAMP=["#3d6db0", "#4b90de", "#62b0ff", "#a5d3ff", "#f2f8ff"], SKY=["#0b1737", "#12295a", "#1f4c90", "#2b6fae", "#2c66b0"], SUFFIX="-night")
 
 BRIGHT = {"postgresql": "#9db9ff", "python": "#8cc4f5", "typescript": "#7dbdf7", "react": "#61dafb", "googleforms": "#c3a6ff", "googlemaps": "#86b4ff", "googlesheets": "#4fd08c"}  # logos that need lifting at night
@@ -93,7 +93,8 @@ LINES = {  # simple 24x24 line icons for things without a logo
     "memory": "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
     "switch": "M3 12h6M9 12c5 0 4-6 9-6h3M9 12c5 0 4 6 9 6h3M18 3l3 3-3 3M18 15l3 3-3 3",
     "reply": "M4 4h16v12H10l-5 4v-4H4zM9 10h6",
-    "pinecone": "M12 3v18M12 3l-3 3M12 3l3 3M12 11L6 8M12 11l6-3M12 17l-7-3M12 17l7-3", "file": "M14 2H6v20h12V6zM14 2v4h4M9 12h6M9 16h6", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+    "pinecone": "M12 3v18M12 3l-3 3M12 3l3 3M12 11L6 8M12 11l6-3M12 17l-7-3M12 17l7-3", "file": "M14 2H6v20h12V6zM14 2v4h4M9 12h6M9 16h6", "mail": "M3 5h18v14H3zM3 6l9 7 9-7", "window": "M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01", "medal": "M12 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11M8.5 13L7 21l5-3 5 3-1.5-8", "plug": "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4",
+    "mic": "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
     "globe": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", "chip": "M7 7h10v10H7zM10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4",
     "agent": "M6 9h12v9H6zM12 9V5M12 5h.01M9.5 13h.01M14.5 13h.01M3 12v3M21 12v3"}
 
@@ -239,11 +240,11 @@ def hero():
         if phone:
             fs = 556 / width("Muhammad", "d", 1)
             for i, w in enumerate(["Muhammad", "Hassan", "Shahzad"]): s.text(40, 116 + i * fs * 1.12, w, "d", round(fs, 1), ink)
-            sky_light(s, 556, 322, 34); s.text(43, 396, "AI Systems Developer", "b", 41, DEEP); tagline(s, 42, 420, 25)
+            sky_light(s, 540, 306, 32); s.text(540, 384, "Night in Karachi" if SUFFIX else "Day in Karachi", "t", 21, SOFT, "middle"); s.text(43, 396, "AI Systems Developer", "b", 36, DEEP); tagline(s, 42, 420, 25)
         else:
             fs = 1080 / width("Muhammad Hassan", "d", 1)
             s.text(56, 132, "Muhammad Hassan", "d", round(fs, 1), ink); s.text(56, 132 + fs * 1.12, "Shahzad", "d", round(fs, 1), ink)
-            sky_light(s, 1080, 218, 40); s.text(60, 304, "AI Systems Developer", "b", 38, DEEP); tagline(s, 60 + width("AI Systems Developer", "b", 38) + 24, 268, 23)
+            sky_light(s, 1080, 212, 38); s.text(1080, 306, "Night in Karachi" if SUFFIX else "Day in Karachi", "t", 18, SOFT, "middle"); s.text(60, 304, "AI Systems Developer", "b", 38, DEEP); tagline(s, 60 + width("AI Systems Developer", "b", 38) + 24, 268, 23)
         s.add(icon("n8n", 82, 1180 if phone else 806, 66 if phone else 58))
         for i, f in enumerate(FLOWS): draw_flow(s, f, i, len(FLOWS), phone)
         s.save("hero-narrow.svg" if phone else "hero.svg")
@@ -251,18 +252,68 @@ def hero():
 # ---------------------------------------------------------------- Probe: one interview turn
 STEPS = [("webhook", "Webhook", "answer arrives"), ("supabase", "Supabase", "gets the session"), ("pinecone", "Pinecone", "finds CV details"),
          ("openai", "OpenAI", "scores, asks next"), ("supabase", "Supabase", "saves the turn"), ("reply", "Respond", "next question")]
-VOICE = "@keyframes v{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}.v{animation:v 2.2s ease-in-out infinite}"
+TALK = 12  # seconds: the AI asks, the candidate answers, the answer is scored
 
-def voice(s, x0, cy, n, gap, rows, dot):
-    s.css += f".v{{transform-origin:0 {cy}px}}"
-    for i in range(n):
-        u = (i - (n - 1) / 2) / (n / 2); amp = (1 - u * u) ** .7 * (.4 + .6 * abs(math.sin(i * .83) * math.cos(i * .31 + .6))); m = round(amp * rows); pts = {}
-        for k in range(-m, m + 1): pts.setdefault(4 - min(4, abs(k) * 5 // (rows + 1)), []).append((x0 + i * gap, cy + k * dot * 3))
-        s.add(f'<g class="v" style="animation-delay:-{(i*.23)%2.2:.2f}s">' + "".join(dots(p, RAMP[b], dot) for b, p in pts.items()) + "</g>")
+def interview(s, tx, ty, k):
+    '''A candidate at a desk, interviewed by the AI on the laptop.'''
+    pc = lambda sec: f"{sec/TALK*100:.2f}%"
+    def during(name, a, b):  # visible only between a and b
+        s.css += f"@keyframes {name}{{0%,{pc(max(0,a))}{{opacity:0;transform:translateY(8px) scale(.94)}}{pc(a+.35)},{pc(b)}{{opacity:1;transform:none}}{pc(b+.3)},100%{{opacity:0;transform:translateY(-6px)}}}}.{name}{{animation:{name} {TALK}s ease infinite -1.5s;transform-box:fill-box;transform-origin:center}}"
+    during("ask", .1, 4.6); during("ans", 5, 9.4); during("ok", 9.7, 11.6)
+    s.css += (f"@keyframes bar{{0%,100%{{transform:scaleY(.25)}}50%{{transform:scaleY(1)}}}}.bar{{transform-box:fill-box;transform-origin:center;animation:bar .62s ease-in-out infinite}}"
+              f"@keyframes blink{{0%,93%,100%{{transform:scaleY(1)}}96%{{transform:scaleY(.08)}}}}.blink{{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}}"
+              f"@keyframes ring{{0%{{transform:scale(1);opacity:.7}}100%{{transform:scale(1.5);opacity:0}}}}.ring{{transform-box:fill-box;transform-origin:center;animation:ring 1.7s ease-out infinite}}"
+              f"@keyframes nod{{0%,{pc(1)},{pc(2.2)},{pc(4.6)}{{transform:rotate(0)}}{pc(1.6)},{pc(2.8)}{{transform:rotate(3.5deg)}}{pc(5.6)},{pc(7.4)},{pc(9)}{{transform:rotate(-3deg)}}{pc(6.5)},{pc(8.2)}{{transform:rotate(1.5deg)}}{pc(10)},100%{{transform:rotate(0)}}}}.nod{{animation:nod {TALK}s ease-in-out infinite -1.5s;transform-origin:318px 322px}}"
+              f"@keyframes arm{{0%,{pc(5)}{{transform:rotate(0)}}{pc(5.7)},{pc(7.3)},{pc(8.9)}{{transform:rotate(-46deg)}}{pc(6.5)},{pc(8.1)}{{transform:rotate(-24deg)}}{pc(9.7)},100%{{transform:rotate(0)}}}}.arm{{animation:arm {TALK}s ease-in-out infinite -1.5s;transform-origin:356px 424px}}"
+              f"@keyframes lips{{0%,100%{{transform:scaleY(.2)}}50%{{transform:scaleY(1)}}}}.lips{{transform-box:fill-box;transform-origin:center;animation:lips .42s ease-in-out infinite}}"
+              f"@keyframes rec{{50%{{opacity:.2}}}}.rec{{animation:rec 1.4s infinite}}@keyframes br{{50%{{transform:translateY(-2.5px)}}}}.br{{animation:br 4s ease-in-out infinite}}@keyframes steam{{0%{{opacity:0;transform:translateY(6px)}}40%{{opacity:.8}}100%{{opacity:0;transform:translateY(-14px)}}}}.steam{{animation:steam 3.4s ease-out infinite}}")
+    skin, skin2, hair = "#d9a27c", "#c58a64", "#141c2e"
+    a = s.add; a(f'<g transform="translate({tx} {ty}) scale({k})">')
+    a(f'<ellipse cx="630" cy="606" rx="470" ry="13" fill="{SHADE}" opacity=".16"/>')
+    # chair
+    a(f'<path d="M286 540V584M242 602L286 582L330 602" stroke="{CHAIR}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 356C204 420 208 470 226 528" stroke="{CHAIR}" stroke-width="22" fill="none" stroke-linecap="round"/><rect x="220" y="520" width="150" height="24" rx="12" fill="{CHAIR}"/>')
+    # legs
+    a(f'<path d="M284 500H404Q424 500 422 522L414 584" stroke="{PANTS}" stroke-width="44" fill="none" stroke-linecap="butt" stroke-linejoin="round"/><path d="M394 582H438C462 582 474 592 476 604H394Z" fill="{NAVY}"/>')
+    # body and head
+    a(f'<g class="br"><path d="M300 316C264 326 246 356 244 400L240 508Q240 522 254 522H346Q360 522 360 508L362 398C362 352 356 328 334 316Z" fill="{SHIRT}"/>')
+    a(f'<g class="nod"><path d="M298 280L298 322Q318 338 338 322L338 296Z" fill="{skin2}"/><path d="M302 316Q318 334 340 318L344 328Q320 348 296 326Z" fill="{CUP}"/>'
+      f'<path d="M300 246C300 212 320 196 346 197C370 198 382 214 381 236L382 246L393 264Q395 270 384 272L383 281Q386 285 382 288Q385 294 380 298C380 310 372 315 358 314C334 312 306 300 300 246Z" fill="{skin}"/>'
+      f'<path d="M296 268C278 226 294 184 336 176C366 170 392 186 386 218C372 208 356 212 346 220C344 234 338 242 330 244C326 236 314 240 316 254C317 264 324 268 326 270L320 292C306 290 300 280 296 268Z" fill="{hair}"/>'
+      f'<path d="M316 254C312 242 326 238 330 248C333 258 326 270 320 266Z" fill="{skin2}"/><path d="M356 232Q366 226 377 231" stroke="{hair}" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse class="blink" cx="369" cy="246" rx="3.6" ry="5" fill="{hair}"/>'
+      f'<path d="M326 246L354 245" stroke="{hair}" stroke-width="3"/><rect x="354" y="235" width="25" height="22" rx="9" fill="none" stroke="{hair}" stroke-width="3"/>'
+      f'<path d="M370 288Q376 290 382 287" stroke="#7d3f2c" stroke-width="3.2" fill="none" stroke-linecap="round"/><g class="ans"><ellipse class="lips" cx="377" cy="288" rx="7" ry="6.5" fill="#6b2f22"/></g>'
+      f'</g></g>')
+    # desk, plant, mug
+    a(f'<path d="M470 442L458 602M1020 442L1032 602" stroke="{CHAIR}" stroke-width="13" stroke-linecap="round"/><rect x="404" y="430" width="676" height="19" rx="9.5" fill="{DESK}"/><rect x="404" y="443" width="676" height="6" rx="3" fill="{SHADE}" opacity=".18"/>')
+    a(f'<path d="M1040 392C1018 372 1016 346 1026 330C1042 346 1046 368 1040 392ZM1042 392C1044 362 1058 344 1076 340C1078 362 1066 384 1042 392ZM1038 392C1020 392 1004 382 998 368C1016 364 1032 374 1038 392Z" fill="#2fae7a"/><path d="M1018 390H1064L1058 430H1024Z" fill="{CUP}"/><path d="M1018 390H1064L1062.500 400H1019.500Z" fill="{SHADE}" opacity=".14"/>')
+    a(f'<path d="M506 398H540V422Q540 430 532 430H514Q506 430 506 422Z" fill="{CUP}"/><path d="M540 405Q552 405 552 413T540 421" stroke="{CUP}" stroke-width="4.500" fill="none"/><path class="steam" d="M516 390Q511 383 516 376T516 362" stroke="{STAR}" stroke-width="3" fill="none" stroke-linecap="round"/><path class="steam" style="animation-delay:-1.6s" d="M530 390Q525 383 530 376T530 362" stroke="{STAR}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    # laptop
+    X, Y, W0, H0 = 590, 118, 404, 292
+    a(f'<rect x="{X-10}" y="{Y-10}" width="{W0+20}" height="{H0+22}" rx="20" fill="{CASE}"/><rect x="{X}" y="{Y}" width="{W0}" height="{H0}" rx="11" fill="#0d2147"/><path d="M{X-44} 420H{X+W0+44}L{X+W0+32} 432Q{X+W0+30} 434 {X+W0+24} 434H{X-24}Q{X-30} 434 {X-32} 432Z" fill="{CASE}"/><rect x="{X+W0/2-34}" y="420" width="68" height="5" rx="2.5" fill="{SHADE}" opacity=".35"/>')
+    a(f'<circle class="rec" cx="{X+22}" cy="{Y+24}" r="6.500" fill="#ff5d6c"/>'); s.text(X + 36, Y + 30, "AI interviewer", "b", 17, "#dcebff")
+    cx, cy = X + 168, Y + 128  # the interviewer's face
+    a(f'<g class="ask"><circle class="ring" cx="{cx}" cy="{cy}" r="68" fill="none" stroke="#5cb8ff" stroke-width="4"/><circle class="ring" style="animation-delay:-.85s" cx="{cx}" cy="{cy}" r="68" fill="none" stroke="#5cb8ff" stroke-width="4"/></g>')
+    s.defs += '<radialGradient id="ai" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#e2f3ff"/><stop offset=".5" stop-color="#7cc4ff"/><stop offset="1" stop-color="#2f7fe0"/></radialGradient>'
+    a(f'<path d="M{cx} {cy-68}V{cy-84}" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/><circle class="rec" cx="{cx}" cy="{cy-89}" r="7" fill="#bfe4ff"/><rect x="{cx-84}" y="{cy-18}" width="18" height="38" rx="9" fill="#2f7fe0"/><rect x="{cx+66}" y="{cy-18}" width="18" height="38" rx="9" fill="#2f7fe0"/><circle cx="{cx}" cy="{cy}" r="68" fill="url(#ai)"/><rect x="{cx-50}" y="{cy-34}" width="100" height="70" rx="31" fill="#0b1a3a"/>')
+    for d in (-21, 21): a(f'<rect class="blink" x="{cx+d-7}" y="{cy-20}" width="14" height="21" rx="7" fill="#8fe0ff"/>')
+    a(f'<path d="M{cx-13} {cy+14}Q{cx} {cy+23} {cx+13} {cy+14}" stroke="#8fe0ff" stroke-width="4" fill="none" stroke-linecap="round"/><g class="ask"><rect x="{cx-26}" y="{cy+7}" width="52" height="22" rx="8" fill="#0b1a3a"/>' + "".join(f'<rect class="bar" style="animation-delay:-{q*.13:.2f}s" x="{cx-22+q*9.5:.1f}" y="{cy+9}" width="5.5" height="17" rx="2.700" fill="#8fe0ff"/>' for q in range(5)) + "</g>")
+    # candidate's own camera
+    vx, vy = X + W0 - 112, Y + 50
+    a(f'<rect x="{vx}" y="{vy}" width="94" height="78" rx="12" fill="#27508f"/><path d="M{vx+18} {vy+78}C{vx+18} {vy+52} {vx+76} {vy+52} {vx+76} {vy+78}Z" fill="{SHIRT}"/><circle cx="{vx+47}" cy="{vy+36}" r="17" fill="{skin}"/><path d="M{vx+29} {vy+35}C{vx+26} {vy+10} {vx+68} {vy+10} {vx+65} {vy+35}C{vx+60} {vy+25} {vx+38} {vy+28} {vx+29} {vy+35}Z" fill="{hair}"/><path d="M{vx+35} {vy+36}h9M{vx+50} {vy+36}h9M{vx+44} {vy+36}h6" stroke="{hair}" stroke-width="2.200"/>')
+    s.text(vx + 47, vy + 100, "You", "t", 16, "#a9c9f0", "middle")
+    a(f'<rect x="{X+16}" y="{Y+H0-66}" width="{W0-32}" height="50" rx="14" fill="#1b3a72"/>')
+    for cls, txt in (("ask", "Tell me about your project."), ("ans", "Listening to the answer"), ("ok", "Answer scored. Next question")):
+        a(f'<g class="{cls}">'); s.text(X + W0 / 2 + (13 if cls == "ok" else 0), Y + H0 - 34, txt, "b", 21, "#ffffff", "middle")
+        if cls == "ok": a(f'<circle cx="{X+44}" cy="{Y+H0-41}" r="12" fill="#1fae6b"/><path d="M{X+39} {Y+H0-41}l3.500 3.800 6.500-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        a("</g>")
+    # arm in front, rests on the desk and lifts while answering
+    a(f'<path d="M304 356L352 424" stroke="{SLEEVE}" stroke-width="40" stroke-linecap="round"/><g class="arm"><path d="M356 424L440 420" stroke="{SLEEVE}" stroke-width="33" stroke-linecap="round"/><path d="M448 404C462 400 480 404 488 412C492 418 488 424 480 425L452 434C442 434 440 408 448 404Z" fill="{skin}"/></g>')
+    # the candidate's voice
+    a(f'<g class="ans"><path d="M424 250L442 232V268Z" fill="{CUP}"/><rect x="438" y="214" width="118" height="70" rx="22" fill="{CUP}"/>' + "".join(f'<rect class="bar" style="animation-delay:-{(q*.37)%.62:.2f}s;animation-duration:{.55+(q%3)*.12:.2f}s" x="{455+q*13}" y="{249-h}" width="6.500" height="{2*h}" rx="3.200" fill="{VOICE}"/>' for q, h in enumerate((9, 17, 23, 14, 21, 11, 16))) + "</g></g>")
 
 def probe():
-    alt = "Probe, one interview turn in n8n: " + ", ".join(f"{a} {b}" for _, a, b in STEPS) + ". It repeats for every answer."
-    T = 8
+    alt = "A candidate at a desk is interviewed by an AI on a laptop. Behind it, one interview turn in n8n: " + ", ".join(f"{a} {b}" for _, a, b in STEPS) + ". It repeats for every answer."
+    T = 9
     def run(s, P, size, back, blen):
         go = math.dist(P[0], P[5]); tot = go + blen; line = f"M{P[0][0]} {P[0][1]}L{P[5][0]} {P[5][1]}{back}"
         s.add(f'<path d="M{P[0][0]} {P[0][1]}L{P[5][0]} {P[5][1]}" stroke="{WIRE}" stroke-width="4"/><path d="M{P[5][0]} {P[5][1]}{back}" fill="none" stroke="{BLUE}" stroke-width="4" stroke-dasharray="0 12" stroke-linecap="round"/>')
@@ -271,17 +322,17 @@ def probe():
             h = go * i / 5 / tot * 100
             s.css += f"@keyframes n{i}{{0%,{max(0,h-1):.1f}%{{transform:none}}{h+1.5:.1f}%{{transform:translateY(-9px) scale(1.12)}}{h+9:.1f}%,100%{{transform:none}}}}.n{i}{{animation:n{i} {T}s ease infinite;transform-box:fill-box;transform-origin:center}}"
             s.add(f'<g class="n{i}">{tile(*P[i], n, size)}</g>')
-    s = Svg(1200, 600, alt, VOICE, 28, glitter=40, seed=3)
-    voice(s, 74, 150, 60, 17.8, 8, 4.6)
-    P = [(110 + i * 196, 440) for i in range(6)]
-    run(s, P, 84, f"C{P[5][0]} 250 {P[0][0]} 250 {P[0][0]} 440", 1160)
-    s.text(600, 340, "again for every answer", "b", 23, DEEP, "middle")
+    s = Svg(1200, 960, alt, "", 28, glitter=44, seed=3)
+    s.boxes.append((190, 90, 1100, 625)); interview(s, -18, -18, .985)
+    P = [(110 + i * 196, 806) for i in range(6)]
+    run(s, P, 84, f"C{P[5][0]} 626 {P[0][0]} 626 {P[0][0]} 806", 1150)
+    s.text(600, 716, "again for every answer", "b", 23, DEEP, "middle")
     for (x, y), (_, a, b) in zip(P, STEPS): label(s, x, y + 78, a, b, 23, 19)
     s.save("probe.svg")
-    s = Svg(640, 1140, alt, VOICE, 28, glitter=40, seed=4)
-    voice(s, 48, 140, 32, 17.6, 7, 4.6)
-    P = [(170, 330 + i * 142) for i in range(6)]
-    run(s, P, 96, "C20 1040 20 330 170 330", 800)
+    s = Svg(640, 1340, alt, "", 28, glitter=40, seed=4)
+    s.boxes.append((0, 60, 640, 460)); interview(s, -134, -10, .7)
+    P = [(170, 540 + i * 140) for i in range(6)]
+    run(s, P, 96, "C20 1240 20 540 170 540", 790)
     for (x, y), (_, a, b) in zip(P, STEPS): s.text(x + 80, y - 2, a, "b", 34); s.text(x + 80, y + 34, b, "t", 28, SOFT)
     s.save("probe-narrow.svg")
 
@@ -443,10 +494,22 @@ def footer():
         else: s.text(40, 100, "Got an idea?", "d", fs, ink); s.text(40, 170, "Let's build it.", "d", fs, ink)
         s.save(name)
 
-def button(name, text, hot=False):
-    w = round(width(text, "b", 20) + 54); s = Svg(w, 52, text, radius=26, glitter=0)
-    if hot: s.add(f'<rect width="{w}" height="52" rx="26" fill="{NAVY}"/>')
-    s.text(w / 2, 33, text, "b", 20, WHITE if hot else NAVY, "middle"); s.save(name)
+def button(name, text, ic, k, hot=False):
+    """GitHub can't react to the cursor inside a README, so the buttons invite a click by themselves, one after another."""
+    w = round(width(text, "b", 20) + 88); ink = WHITE if hot else NAVY
+    if hot and SUFFIX: ink = "#0f2340"
+    s = Svg(w, 56, text, f"@keyframes sw{{0%,60%{{transform:translateX(-70px) skewX(-20deg)}}78%,100%{{transform:translateX({w+40}px) skewX(-20deg)}}}}.sw{{animation:sw 6s ease-in-out infinite {k*.45-3:.2f}s}}"
+            f"@keyframes hop{{0%,60%,82%,100%{{transform:none}}67%{{transform:translateY(-4px) rotate(-9deg) scale(1.16)}}74%{{transform:translateY(1px) rotate(5deg) scale(1.03)}}}}.hop{{animation:hop 6s ease-in-out infinite {k*.45-3:.2f}s;transform-box:fill-box;transform-origin:center}}", radius=28, glitter=0)
+    s.defs += f'<clipPath id="cp"><rect width="{w}" height="56" rx="28"/></clipPath>'
+    if hot: s.add(f'<rect width="{w}" height="56" rx="28" fill="{NAVY}"/>')
+    s.add(f'<g clip-path="url(#cp)"><rect class="sw" y="-6" width="34" height="68" fill="{BLUE if hot and SUFFIX else STAR}" opacity="{.35 if hot or SUFFIX else .75}"/></g><rect x="1" y="1" width="{w-2}" height="54" rx="27" fill="none" stroke="{BLUE}" stroke-opacity=".45" stroke-width="2"/>')
+    s.add(f'<g class="hop">{icon(ic, 36, 28, 24, ink)}</g>'); s.text(58, 35, text, "b", 20, ink); s.save(name)
+
+def heading(name, ic, move):
+    """Small animated icon that sits beside a section title."""
+    css = {"pulse": "50%{transform:scale(1.14)}", "tilt": "25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}", "lift": "50%{transform:translateY(-4px)}"}[move]
+    s = Svg(64, 64, "", f"@keyframes mv{{0%,100%{{transform:none}}{css}}}.mvi{{animation:mv 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}", radius=18, glitter=0)
+    s.add(f'<g class="mvi">{icon(ic, 32, 32, 36, None if ic == "n8n" else NAVY)}</g>'); s.star(53, 12, 6, 0, 2.6); s.star(11, 52, 4, 1.2, 3); s.save(name)
 
 if __name__ == "__main__":
     for old in OUT.glob("*.svg"): old.unlink()
@@ -454,4 +517,5 @@ if __name__ == "__main__":
         use(theme)
         hero(); probe(); resume(); career(); soc(); feedback(); sites(); certs(); footer()
         orbit("orbit.svg", 1200, 600, [(275, 140, 46, 1), (490, 240, 72, -1)], 23); rows("orbit-narrow.svg", 640, 624, 27)
-        button("btn-portfolio.svg", "Portfolio", True); button("btn-cv.svg", "CV"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
+        for k, (n, text, ic) in enumerate([("portfolio", "Portfolio", "globe"), ("cv", "CV", "file"), ("linkedin", "LinkedIn", "linkedin"), ("email", "Email me", "mail")]): button(f"btn-{n}.svg", text, ic, k, k == 0)
+        for n, ic, mv in (("probe", "mic", "pulse"), ("n8n", "n8n", "pulse"), ("live", "window", "lift"), ("certs", "medal", "tilt"), ("tools", "plug", "lift")): heading(f"icon-{n}.svg", ic, mv)
