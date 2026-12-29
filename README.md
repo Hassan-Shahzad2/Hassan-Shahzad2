@@ -1,106 +1,109 @@
-<div align="center">
+<p><a href="https://hassanshahzad.site/">
+<picture>
+<source media="(max-width: 640px)" srcset="assets/hero-narrow.svg">
+<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI and Automation Engineer, Karachi, Pakistan. The artwork is a wind rose of Lahore made of dots, each dot 20 hours of wind.">
+</picture>
+</a></p>
 
-<img src="assets/banner.svg" alt="Muhammad Hassan Shahzad, AI & Automation Engineer" width="100%" />
+I build AI systems that keep working after the demo: agents on a schedule, retrieval over real documents, and automations that finish the job by sending the email. I'm looking for AI, backend and software engineering roles.
 
-<img src="assets/typing.svg" alt="I build end-to-end AI products with LLMs, RAG and automation" width="80%" />
+<a href="https://hassanshahzad.site/"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
+<a href="mailto:muhammadhassanshahzad22@gmail.com"><img src="assets/btn-email.svg" height="44" alt="Email me"></a>
 
-<br/>
+## AgentWeather
 
-<a href="https://hassanshahzad.site/"><img src="assets/btn-portfolio.svg" alt="Portfolio" height="52" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="52" /></a>&nbsp;
-<a href="mailto:muhammadhassanshahzad22@gmail.com"><img src="assets/btn-email.svg" alt="Email" height="52" /></a>
+A weather and air-quality forecaster for Lahore that runs itself. Every hour it pulls fresh data, then LangGraph agents forecast the next 24 hours, raise alerts and check for drift. A fourth agent writes the daily weather report. It retrains daily, and a new model goes live only if it beats the current one.
 
-<br/><br/>
+<p><a href="https://github.com/Hassan-Shahzad2/agentweather">
+<picture>
+<source media="(max-width: 640px)" srcset="assets/agentweather-narrow.svg">
+<img src="assets/agentweather.svg" width="100%" alt="An hourly run of agents: Forecast, Alert, Drift, then Weather report daily or on a new alert. Error reduction against a naive forecast on test months: rain probability 41%, rainfall 25%, air quality 22%, wind speed 22%, wind direction 16%, UV index 14%, humidity 9%, temperature 6%.">
+</picture>
+</a></p>
 
-<img src="assets/stats.svg" alt="8 projects, 3 deployed apps, 5 certificates, Python as core language" width="100%" />
+**[Live dashboard](https://agentweather-m-hassan.streamlit.app/)** · **[Code](https://github.com/Hassan-Shahzad2/agentweather)** · **[Hourly runs](https://github.com/Hassan-Shahzad2/agentweather/actions)** · **[Full report, including what it gets wrong](https://github.com/Hassan-Shahzad2/agentweather/blob/main/docs/REPORT.md)**
 
-</div>
+Python, PyTorch, scikit-learn, LangGraph, Hopsworks, Streamlit, GitHub Actions. Built in the 10Pearls SHINE internship.
 
-<img src="assets/divider.svg" alt="" width="100%" />
+## More things I've built
 
-<img src="assets/h-about.svg" alt="who am i" width="100%" />
+<a href="https://github.com/Hassan-Shahzad2/probe-app"><img src="assets/art-probe.svg" width="370" align="left" alt="Dots forming a voice waveform"></a>
 
-<div align="center">
-<img src="assets/terminal.svg" alt="Tablet showing a code editor with a short RAG query function" width="85%" />
-</div>
+### Probe
 
-<br/>
+An AI that runs a voice interview by itself. It asks questions drawn from the candidate's own CV, transcribes and scores the answers, and gives recruiters a ranked shortlist.
 
-I design and ship AI-powered applications from idea to deployment: LLM workflows, retrieval-augmented generation (RAG), AI agents and the backend that holds them together. Based in Karachi, Pakistan.
+Next.js, n8n, OpenAI, Whisper, Pinecone, Supabase<br>
+**[Live](https://probe-app-pi.vercel.app)** · **[Code](https://github.com/Hassan-Shahzad2/probe-app)**
 
-- 🤖 Building with **AI agents, RAG and LLMs**
-- ⚙️ Automating real workflows with **n8n, Flask and REST APIs**
-- 🗄️ Working with **vector databases and semantic search**
-- 🎙️ Trained in **AI Engineering & Automation at The Techzeen**, where I built Probe, an AI voice interviewer
-- 📫 Open to software engineering, AI and backend roles
+<br clear="all"><br>
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<a href="https://github.com/Hassan-Shahzad2/Resume_Validator"><img src="assets/art-resume.svg" width="370" align="left" alt="Three resumes made of dots being scanned"></a>
 
-<img src="assets/h-projects.svg" alt="featured projects" width="100%" />
+### AI HR Resume Screening
 
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-soc.svg" alt="AI SOC Memory System" width="100%" /></a></td>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-hr.svg" alt="AI HR Resume Screening" width="100%" /></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-career.svg" alt="CareerPulse AI" width="100%" /></a></td>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-probe.svg" alt="Probe" width="100%" /></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-tictactoe.svg" alt="Tic-Tac-Toe AI" width="100%" /></a></td>
-<td width="50%"><a href="https://github.com/Hassan-Shahzad2?tab=repositories"><img src="assets/card-more.svg" alt="More builds" width="100%" /></a></td>
-</tr>
-</table>
+Candidates upload a PDF. The system reads it, scores it against the job, stores the result and emails a personal reply. HR tracks everyone in a separate dashboard.
 
-<div align="center">
+React, n8n, Groq, Supabase, Gmail API<br>
+**[Live](https://resume-validator-0wgp.onrender.com/)** · **[Candidate portal code](https://github.com/Hassan-Shahzad2/Resume_Validator)** · **[HR dashboard code](https://github.com/Hassan-Shahzad2/Admin_HR)**
 
-👉 Everything lives in my [repositories](https://github.com/Hassan-Shahzad2?tab=repositories)
+<br clear="all"><br>
 
-</div>
+<a href="https://github.com/Hassan-Shahzad2/Job_Helper"><img src="assets/art-careerpulse.svg" width="370" align="left" alt="A pulse line made of dots"></a>
 
-<img src="assets/divider.svg" alt="" width="100%" />
+### CareerPulse AI
 
-<img src="assets/h-rag.svg" alt="how i build" width="100%" />
+Paste a resume and a job description. Get an ATS match score, a tailored CV with the changes highlighted, or a set of interview questions.
 
-<div align="center">
-<img src="assets/rag-flow.svg" alt="RAG pipeline: source docs, embeddings, vector database, LLM, grounded answer" width="100%" />
-</div>
+Next.js, TypeScript, n8n, OpenAI, Supabase<br>
+**[Code](https://github.com/Hassan-Shahzad2/Job_Helper)**
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<br clear="all"><br>
 
-<img src="assets/h-stack.svg" alt="tech stack" width="100%" />
+<a href="https://github.com/Hassan-Shahzad2/Soc_Security"><img src="assets/art-soc.svg" width="370" align="left" alt="A cloud of dots with one point linked to its nearest neighbours"></a>
 
-<div align="center">
-<img src="assets/skills.svg" alt="Python, Java, JavaScript, TypeScript, C, Flask, Next.js, React, Tailwind, OpenAI, Groq, n8n, Pinecone, Supabase, PostgreSQL, Git, Postman, Render" width="100%" />
-</div>
+### AI SOC Memory System
 
-**Focus areas:** LLMs · RAG · AI Agents · Prompt Engineering · Embeddings · Semantic Search · Workflow Automation · Blockchain fundamentals
+A memory for security teams. Past incident reports become vectors, so when a similar alert fires, the old investigation comes back with it.
 
-<img src="assets/divider.svg" alt="" width="100%" />
+React, n8n, OpenAI embeddings, Pinecone, Flask, Supabase<br>
+**[Code](https://github.com/Hassan-Shahzad2/Soc_Security)** (ingestion console)
 
-<img src="assets/h-certs.svg" alt="certifications" width="100%" />
+<br clear="all"><br>
 
-- 🏛️ **Generative AI Certification**, Higher Education Commission (HEC), Pakistan
-- 🔍 **Google AI Professional Certificate**, Google (Coursera)
-- 🌱 **Google AI Essentials Specialization**, Google (Coursera)
-- 🛠️ **AI Engineering & Automation**, The Techzeen (ID: TTZ-PNQKGH)
-- 📊 **Data Analysis Track**: Advanced Excel, Python for Data Analysis, SQL
+### Smaller builds
 
-<img src="assets/divider.svg" alt="" width="100%" />
+| Project | What it does | Built with |
+| :-- | :-- | :-- |
+| [CryptoShield](https://github.com/Hassan-Shahzad2/crypto-detector-new) | Checks Ethereum and Bitcoin wallets for signs of fraud | Python, Flask, Groq |
+| [Degree Validator](https://github.com/Hassan-Shahzad2/Blockchain-Degree-Validator) | Issues and verifies degrees on a simulated private blockchain | Python, Flask, SQLite |
+| [Feedback Autoreply](https://github.com/Hassan-Shahzad2/Feedback_responser) | Writes and emails a personal reply to every piece of feedback | React, n8n, Groq |
+| [Nova](https://github.com/Hassan-Shahzad2/AI_Agent) | Streaming AI chat that keeps its API key on the server | NestJS, Gemini |
+| [Sky & Salah](https://github.com/Hassan-Shahzad2/Weather_Forecast_Pro) ([live](https://weather-forecast-pro.onrender.com/)) | Weather and prayer times under a sky that matches the real one | React, TypeScript |
+| [Tic Tac Toe AI](https://github.com/Hassan-Shahzad2/tic-tac-toe) | Hard mode is full minimax with alpha-beta pruning | React, TypeScript |
+| [VYPER](https://github.com/Hassan-Shahzad2/SnakeNostalgia) ([play](https://snakenostalgia.onrender.com)) | Nokia-style Snake, keypad included | Plain HTML and JavaScript |
 
-<img src="assets/h-connect.svg" alt="let's talk" width="100%" />
+## What I work with
 
-<div align="center">
+| | Tools | Used in |
+| :-- | :-- | :-- |
+| **Agents and LLMs** | LangGraph, OpenAI, Groq, Gemini | AgentWeather, Probe, Resume Screening, Nova |
+| **Retrieval** | Pinecone, OpenAI embeddings | Probe, SOC Memory |
+| **Machine learning** | PyTorch, scikit-learn, statsmodels, SHAP, Hopsworks | AgentWeather |
+| **Automation** | n8n, GitHub Actions, webhooks, Gmail API | Probe, Resume Screening, CareerPulse, AgentWeather |
+| **Backend and data** | Python, Flask, NestJS, Supabase, PostgreSQL | CryptoShield, Degree Validator, Nova, Probe |
+| **Frontend** | React, Next.js, TypeScript, Tailwind CSS, Streamlit | Most of the above |
 
-Got an idea, a messy workflow or a role that needs an AI engineer? Let's talk.
+Also Java and C.
 
-<a href="https://hassanshahzad.site/"><img src="assets/btn-portfolio.svg" alt="Portfolio" height="52" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="52" /></a>&nbsp;
-<a href="mailto:muhammadhassanshahzad22@gmail.com"><img src="assets/btn-email.svg" alt="Email" height="52" /></a>
+## Training
 
-</div>
+- **10Pearls SHINE Internship**, Cohort 10. Built AgentWeather.
+- **AI Engineering & Automation**, The Techzeen, 4-week internship. Built Probe. Certificate TTZ-PNQKGH.
+- **BS Computer Science**, Iqra University
+- **Generative AI Certification**, Higher Education Commission (HEC), Pakistan
+- **Google AI Professional Certificate** and **Google AI Essentials Specialization**, Coursera
+- **Data Analysis Track**: Advanced Excel, Python for Data Analysis, SQL
 
-<br/>
-
-<img src="assets/footer.svg" alt="Let's build something intelligent." width="100%" />
+<sub>The artwork on this page is drawn by <a href="scripts/build_assets.py">a Python script</a>. The wind rose uses 26,952 hours of AgentWeather data, August 2022 to August 2025.</sub>
