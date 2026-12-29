@@ -1,16 +1,18 @@
 <p><a href="https://hassanshahzad.site/">
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/hero-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
 <img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad. AI agents with n8n, and vibe-coded websites. An animated n8n workflow: a webhook feeds an AI agent, OpenAI, memory and Pinecone plug into it, Supabase logs the chat, and a switch sends the answer by Gmail or as a reply.">
 </picture>
 </a></p>
 
 I build AI agents and automations in n8n, and I vibe-code the websites that go with them. I'm a Computer Science student in Karachi, open to internships and entry-level AI, automation and development roles.
 
-<a href="https://hassanshahzad.site/"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></a>
-<a href="https://hassanshahzad.site/Muhammad_Hassan_Shahzad_CV.pdf"><img src="assets/btn-cv.svg" height="44" alt="CV"></a>
-<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
-<a href="mailto:contact.hassanshahzad@gmail.com"><img src="assets/btn-email.svg" height="44" alt="Email me"></a>
+<a href="https://hassanshahzad.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-night.svg"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></picture></a>
+<a href="https://hassanshahzad.site/Muhammad_Hassan_Shahzad_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-night.svg"><img src="assets/btn-cv.svg" height="44" alt="CV"></picture></a>
+<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-night.svg"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
+<a href="mailto:contact.hassanshahzad@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-night.svg"><img src="assets/btn-email.svg" height="44" alt="Email me"></picture></a>
 
 The workflow above is real. It's the agent behind my **University Counselor**, which answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[Code](https://github.com/Hassan-Shahzad2/Info_Holder)**
 
@@ -20,7 +22,9 @@ Upload a CV and talk to it. Probe asks questions about your own projects, scores
 
 <p><a href="https://hassanshahzad.site/work/interview-screener">
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/probe-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/probe-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/probe-night.svg">
 <img src="assets/probe.svg" width="100%" alt="One interview turn in n8n: a webhook receives the answer, Supabase gets the session, Pinecone finds CV details, OpenAI scores it and writes the next question, Supabase saves the turn, and Probe responds. It repeats for every answer.">
 </picture>
 </a></p>
@@ -29,7 +33,7 @@ Upload a CV and talk to it. Probe asks questions about your own projects, scores
 
 ## More n8n automations
 
-<a href="https://github.com/Hassan-Shahzad2/Resume_Validator"><img src="assets/art-resume.svg" width="370" align="left" alt="Three resumes are scanned and one is picked"></a>
+<a href="https://github.com/Hassan-Shahzad2/Resume_Validator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-resume-night.svg"><img src="assets/art-resume.svg" width="370" align="left" alt="Three resumes are scanned and one is picked"></picture></a>
 
 ### AI HR Resume Screening
 
@@ -40,7 +44,7 @@ n8n, Groq, Supabase, Gmail API, React<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Soc_Security"><img src="assets/art-soc.svg" width="370" align="left" alt="A new incident linking to its nearest past cases"></a>
+<a href="https://github.com/Hassan-Shahzad2/Soc_Security"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-soc-night.svg"><img src="assets/art-soc.svg" width="370" align="left" alt="A new incident linking to its nearest past cases"></picture></a>
 
 ### AI SOC Memory System
 
@@ -51,7 +55,7 @@ n8n, OpenAI embeddings, Pinecone, Supabase<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Job_Helper"><img src="assets/art-careerpulse.svg" width="370" align="left" alt="A pulse running along a line of dots"></a>
+<a href="https://github.com/Hassan-Shahzad2/Job_Helper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-careerpulse-night.svg"><img src="assets/art-careerpulse.svg" width="370" align="left" alt="A pulse running along a line of dots"></picture></a>
 
 ### CareerPulse AI
 
@@ -62,7 +66,7 @@ n8n, OpenAI, Supabase, Next.js<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Feedback_responser"><img src="assets/art-feedback.svg" width="370" align="left" alt="Scattered dots assembling into an envelope"></a>
+<a href="https://github.com/Hassan-Shahzad2/Feedback_responser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-feedback-night.svg"><img src="assets/art-feedback.svg" width="370" align="left" alt="Scattered dots assembling into an envelope"></picture></a>
 
 ### Feedback Autoreply
 
@@ -79,7 +83,9 @@ I set the idea and the design, build with AI assistance, and keep polishing unti
 
 <p><a href="https://hassanshahzad.site/">
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/sites-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/sites-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/sites-night.svg">
 <img src="assets/sites.svg" width="100%" alt="Screenshots of my portfolio, Probe, ResumeScreen.AI and VYPER gliding past.">
 </picture>
 </a></p>
@@ -90,8 +96,10 @@ I set the idea and the design, build with AI assistance, and keep polishing unti
 
 <p><a href="https://hassanshahzad.site/certifications">
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/certs-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/certs-narrow.svg">
-<img src="assets/certs.svg" width="100%" alt="40 certificates: AI courses 14, professional programs 9, cybersecurity 6, project and people 6, programming and data 5.">
+<source media="(prefers-color-scheme: dark)" srcset="assets/certs-night.svg">
+<img src="assets/certs.svg" width="100%" alt="20+ certificates, including Google AI Professional, AI Fluency for Builders from Anthropic and CodePath, Generative AI Developer from HEC Pakistan, Agentic AI Developer from Pak Angels, Ethics of AI from UNESCO and Intro to Data Science from Cisco.">
 </picture>
 </a></p>
 
@@ -105,7 +113,9 @@ From Google, Anthropic × CodePath, UNESCO, Cisco, HEC Pakistan, Pak Angels and 
 
 <p>
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/orbit-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/orbit-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/orbit-night.svg">
 <img src="assets/orbit.svg" width="100%" alt="n8n at the centre, surrounded by OpenAI, Pinecone, Supabase, Gmail, Python, Groq, React, Next.js, TypeScript, Flask, PostgreSQL and Whisper.">
 </picture>
 </p>
@@ -132,7 +142,9 @@ From Google, Anthropic × CodePath, UNESCO, Cisco, HEC Pakistan, Pak Angels and 
 
 <p><a href="mailto:contact.hassanshahzad@gmail.com?subject=Project%20enquiry">
 <picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/footer-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/footer-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/footer-night.svg">
 <img src="assets/footer.svg" width="100%" alt="Got an idea? Let's build it. Email me.">
 </picture>
 </a></p>

@@ -10,8 +10,16 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT, HERE = ROOT / "assets", ROOT / "scripts"
-NAVY, BLUE, DEEP, SOFT, WIRE, WHITE = "#0f2340", "#2f7fe0", "#1b5fb0", "#3d5a7e", "#8fc1f2", "#ffffff"
-RAMP = ["#9ccdfb", "#68b1f7", "#2f7fe0", "#1d5cb0", "#0f2340"]  # light -> deep
+STAR = "#ffffff"
+DAY = dict(NAVY="#0f2340", BLUE="#2f7fe0", DEEP="#1b5fb0", SOFT="#2f4a6d", WIRE="#8fc1f2", WHITE="#ffffff", SHADE="#1b5fb0", PALE="#c4dff8", GRID="#b5d7f7", MIST="#ffffff", GLINT="#8fd0ff",
+           RAMP=["#9ccdfb", "#68b1f7", "#2f7fe0", "#1d5cb0", "#0f2340"], SKY=["#f3f9ff", "#cfe7fe", "#9dcdfb", "#97e4fb", "#6fb2f3"], SUFFIX="")
+NIGHT = dict(NAVY="#f2f8ff", BLUE="#62b0ff", DEEP="#a5d3ff", SOFT="#c3d8f2", WIRE="#4877b5", WHITE="#274b85", SHADE="#040b1d", PALE="#3a5c92", GRID="#27467c", MIST="#4d78b6", GLINT="#5cb8ff",
+             RAMP=["#3d6db0", "#4b90de", "#62b0ff", "#a5d3ff", "#f2f8ff"], SKY=["#0b1737", "#12295a", "#1f4c90", "#2b6fae", "#2c66b0"], SUFFIX="-night")
+
+BRIGHT = {"postgresql": "#9db9ff", "python": "#8cc4f5", "typescript": "#7dbdf7", "react": "#61dafb"}  # logos that need lifting at night
+
+def use(theme): globals().update(theme)
+use(DAY)
 LOGOS = json.loads((HERE / "logos.json").read_text())
 FACES = {"d": ("unbounded", 800), "b": ("jakarta", 700), "t": ("jakarta", 500)}
 _fonts = {}
@@ -39,30 +47,31 @@ class Svg:
         s.w, s.h, s.label, s.css, s.radius, s.top, s.body, s.used, s.defs = w, h, label, css, radius, top, [], {}, ""
         rnd = random.Random(seed)
         for _ in range(glitter):
-            s.star(rnd.uniform(14, w - 14), top + rnd.uniform(14, h - 14), (z := rnd.choice([3, 4, 5, 6, 9, 13])), rnd.uniform(0, 5), rnd.uniform(2.4, 5), "#68b1f7" if z < 5 and rnd.random() < .5 else WHITE)
+            s.star(rnd.uniform(14, w - 14), top + rnd.uniform(14, h - 14), (z := rnd.choice([3, 4, 5, 6, 9, 13])), rnd.uniform(0, 5), rnd.uniform(2.4, 5), "#68b1f7" if z < 5 and rnd.random() < .5 else STAR)
     def add(s, x): s.body.append(x)
-    def star(s, x, y, r, delay=0, dur=3.5, fill=WHITE):
+    def star(s, x, y, r, delay=0, dur=3.5, fill=STAR):
         q = r * .16
         s.add(f'<path class="tw" style="animation:tw {dur:.1f}s ease-in-out -{delay:.1f}s infinite" fill="{fill}" d="M{x:.0f} {y-r:.1f}Q{x+q:.1f} {y-q:.1f} {x+r:.1f} {y:.0f}Q{x+q:.1f} {y+q:.1f} {x:.0f} {y+r:.1f}Q{x-q:.1f} {y+q:.1f} {x-r:.1f} {y:.0f}Q{x-q:.1f} {y-q:.1f} {x:.0f} {y-r:.1f}"/>')
-    def text(s, x, y, t, k="t", size=20, fill=NAVY, anchor="start"):
+    def text(s, x, y, t, k="t", size=20, fill=None, anchor="start"):
+        fill = fill or NAVY
         s.used.setdefault(k, set()).update(t)
         t = t.replace("&", "&amp;").replace("<", "&lt;")
         s.add(f'<text class="{k}" x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{t}</text>')
     def shine(s, w):
         """Navy lettering with a glint of light passing through it."""
         s.defs += (f'<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{w}" y2="{w*.25:.0f}"><stop offset="0" stop-color="{NAVY}"/><stop offset=".4" stop-color="{NAVY}"/><stop offset=".47" stop-color="{BLUE}"/>'
-                   f'<stop offset=".5" stop-color="#8fd0ff"/><stop offset=".53" stop-color="{BLUE}"/><stop offset=".6" stop-color="{NAVY}"/><stop offset="1" stop-color="{NAVY}"/>'
+                   f'<stop offset=".5" stop-color="{GLINT}"/><stop offset=".53" stop-color="{BLUE}"/><stop offset=".6" stop-color="{NAVY}"/><stop offset="1" stop-color="{NAVY}"/>'
                    f'<animateTransform attributeName="gradientTransform" type="translate" values="{-w} 0;{w} 0;{w} 0" keyTimes="0;.55;1" dur="7s" repeatCount="indefinite"/></linearGradient>')
         return "url(#sh)"
     def save(s, name):
         css = "".join(embed(k, c) for k, c in s.used.items()) + "@keyframes tw{0%,100%{transform:scale(.25);opacity:.15}50%{transform:none;opacity:1}}.tw{transform-box:fill-box;transform-origin:center}" + s.css
         css += ".still{display:none}@media(prefers-reduced-motion:reduce){*{animation:none!important}.mv{display:none}.still{display:inline}}"
         r = f'y="{s.top}" width="{s.w}" height="{s.h}" rx="{s.radius}"'
-        (OUT / name).write_text(
+        (OUT / name.replace('.svg', SUFFIX + '.svg')).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {s.top} {s.w} {s.h}" width="{s.w}" height="{s.h}" role="img" aria-label="{s.label}"><defs>'
-            '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f9ff"/><stop offset=".45" stop-color="#cfe7fe"/><stop offset="1" stop-color="#9dcdfb"/></linearGradient>'
-            '<radialGradient id="c" cx=".82" cy=".05" r=".5"><stop offset="0" stop-color="#97e4fb" stop-opacity=".75"/><stop offset="1" stop-color="#97e4fb" stop-opacity="0"/></radialGradient>'
-            '<radialGradient id="k" cx=".95" cy="1" r=".55"><stop offset="0" stop-color="#6fb2f3" stop-opacity=".7"/><stop offset="1" stop-color="#6fb2f3" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{SKY[0]}"/><stop offset=".45" stop-color="{SKY[1]}"/><stop offset="1" stop-color="{SKY[2]}"/></linearGradient>'
+            f'<radialGradient id="c" cx=".82" cy=".05" r=".5"><stop offset="0" stop-color="{SKY[3]}" stop-opacity=".75"/><stop offset="1" stop-color="{SKY[3]}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="k" cx=".95" cy="1" r=".55"><stop offset="0" stop-color="{SKY[4]}" stop-opacity=".7"/><stop offset="1" stop-color="{SKY[4]}" stop-opacity="0"/></radialGradient>'
             f'{s.defs}</defs><style>{css}</style><rect {r} fill="url(#g)"/><rect {r} fill="url(#c)"/><rect {r} fill="url(#k)"/>' + "".join(s.body) + "</svg>\n")
 
 def dots(pts, colour, r):
@@ -80,12 +89,12 @@ LINES = {  # simple 24x24 line icons for things without a logo
 
 def icon(name, x, y, size, colour=None):
     k = size / 24; at = f'transform="translate({x-size/2:.1f} {y-size/2:.1f}) scale({k:.3f})"'
-    if name in LOGOS: return f'<path {at} fill="{colour or LOGOS[name][0]}" d="{LOGOS[name][1]}"/>'
+    if name in LOGOS: return f'<path {at} fill="{colour or (NAVY if LOGOS[name][0] == "#0f2340" else SUFFIX and BRIGHT.get(name) or LOGOS[name][0])}" d="{LOGOS[name][1]}"/>'
     return f'<path {at} fill="none" stroke="{colour or DEEP}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{LINES[name]}"/>'
 
-def tile(x, y, name, size=84, round_=False, edge=WHITE):
+def tile(x, y, name, size=84, round_=False):
     r = size / 2 if round_ else size * .26; box = f'x="{x-size/2}" width="{size}" height="{size}" rx="{r:.0f}"'
-    return (f'<rect {box} y="{y-size/2+9}" fill="{DEEP}" opacity=".13"/><rect class="edge" {box} y="{y-size/2}" fill="{WHITE}" stroke="{edge}" stroke-width="3"/>' + icon(name, x, y, size * .5))
+    return (f'<rect {box} y="{y-size/2+9}" fill="{SHADE}" opacity=".13"/><rect class="edge" {box} y="{y-size/2}" fill="{WHITE}"/>' + icon(name, x, y, size * .5))
 
 # ---------------------------------------------------------------- hero: tools plug into the agent
 CYCLE = 14
@@ -109,7 +118,7 @@ def take_label(s, *a):
     n = len(s.body); label(s, *a); out = "".join(s.body[n:]); del s.body[n:]; return out
 
 def agent(x, y, w, h, s, size):
-    s.add(f'<rect x="{x-w/2}" y="{y-h/2+12}" width="{w}" height="{h}" rx="26" fill="{DEEP}" opacity=".15"/><rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="26" fill="{WHITE}" stroke="{BLUE}" stroke-width="4"/>'
+    s.add(f'<rect x="{x-w/2}" y="{y-h/2+12}" width="{w}" height="{h}" rx="26" fill="{SHADE}" opacity=".15"/><rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="26" fill="{WHITE}" stroke="{BLUE}" stroke-width="4"/>'
           f'<rect class="halo" x="{x-w/2-9}" y="{y-h/2-9}" width="{w+18}" height="{h+18}" rx="34" fill="none" stroke="{BLUE}" stroke-width="3"/>' + icon("agent", x - w / 2 + 58, y, 58, BLUE))
     s.css += "@keyframes halo{0%{opacity:.7;transform:none}100%{opacity:0;transform:scale(1.09,1.2)}}.halo{animation:halo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}"
     s.text(x - w / 2 + 102, y - 2, "AI Agent", "b", size); s.text(x - w / 2 + 102, y + size * .95, "answers from the docs", "t", round(size * .6), SOFT)
@@ -124,12 +133,27 @@ def flow(s, W, A, subs, chain, wires, pulses, lab):
     s.add('<g class="run">' + "".join(mover(p, d, -i * d / n, c, r) for p, d, n, c, r in pulses for i in range(n)) + "</g>" + "".join(s.top_layer))
     agent(*A, s, lab["agent"])
 
+def sky_light(s, x, y, R):
+    """A small sun by day; a crescent moon and shooting stars by night."""
+    if not SUFFIX:
+        s.css += "@keyframes ray{to{transform:rotate(360deg)}}.ray{animation:ray 60s linear infinite}@keyframes puff{0%,100%{transform:translateX(-10px)}50%{transform:translateX(16px)}}.puff{animation:puff 11s ease-in-out infinite}"
+        s.defs += '<radialGradient id="sun"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd27a"/></radialGradient>'
+        rays = "".join(dots([(math.cos(a) * R * q, math.sin(a) * R * q) for a in [math.pi * 2 * i / 16 + (k % 2) * math.pi / 16 for i in range(16)]], "#ffd27a", 4.6 - k) for k, q in enumerate((1.36, 1.62, 1.86)))
+        s.add(f'<g transform="translate({x} {y})"><g class="ray">{rays}</g><circle r="{R}" fill="url(#sun)"/><g class="puff" fill="#fff"><circle cx="{-R*.75}" cy="{R*.72}" r="{R*.42}"/><circle cx="{-R*.1}" cy="{R*.5}" r="{R*.56}"/><circle cx="{R*.6}" cy="{R*.74}" r="{R*.4}"/><rect x="{-R*1.15}" y="{R*.6}" width="{R*2.13}" height="{R*.54}" rx="{R*.27}"/></g></g>')
+    else:
+        s.css += "@keyframes shoot{0%{transform:translate(0,0);opacity:0}2%{opacity:1}9%,100%{transform:translate(-420px,190px);opacity:0}}.shoot{animation:shoot 9s linear infinite}"
+        s.defs += '<linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        s.add(f'<g transform="translate({x} {y})"><circle r="{R*1.7}" fill="#a5d3ff" opacity=".09"/><circle r="{R*1.35}" fill="#a5d3ff" opacity=".12"/><path transform="rotate(-24)" d="M{R*.35} {-R*.94}A{R} {R} 0 1 0 {R*.35} {R*.94}A{R*.78} {R*.78} 0 1 1 {R*.35} {-R*.94}z" fill="#f4f9ff"/></g>')
+        for k, (sx, sy) in enumerate([(s.w * .98, 30), (s.w * .62, 14)]):
+            s.add(f'<path class="shoot" style="animation-delay:{k*4.3-1:.1f}s" d="M{sx:.0f} {sy}l110 -50" stroke="url(#tail)" stroke-width="3.5" stroke-linecap="round"/>')
+
 def hero():
     alt = ("Muhammad Hassan Shahzad. AI agents with n8n, and vibe-coded websites. Animation of a real workflow: a webhook feeds an AI agent, "
            "OpenAI, memory and Pinecone plug into it, then Supabase logs the chat and a switch sends the answer by Gmail or as a reply.")
     s = Svg(1200, 860, alt, HERO_CSS, 28, glitter=64, seed=5)
     fs = 1080 / width("Muhammad Hassan", "d", 1); ink = s.shine(1200)
     s.text(56, 132, "Muhammad Hassan", "d", round(fs, 1), ink); s.text(56, 132 + fs * 1.12, "Shahzad", "d", round(fs, 1), ink)
+    sky_light(s, 1052, 232, 42)
     s.text(60, 302, "AI agents with n8n. Vibe-coded websites.", "b", 34, DEEP)
     y = 452; ax, aw = 412, 324; b = y + 59
     subs = [(247, 678, "openai", "OpenAI", "chat model"), (412, 678, "memory", "Memory", "past messages"), (577, 678, "pinecone", "Pinecone", "searches the PDFs")]
@@ -145,6 +169,7 @@ def hero():
     s = Svg(640, 1330, alt, HERO_CSS, 28, glitter=52, seed=8)
     fs = 556 / width("Muhammad", "d", 1); ink = s.shine(640)
     for i, w in enumerate(["Muhammad", "Hassan", "Shahzad"]): s.text(40, 116 + i * fs * 1.12, w, "d", round(fs, 1), ink)
+    sky_light(s, 556, 330, 36)
     s.text(43, 402, "AI agents with n8n.", "b", 36, DEEP); s.text(43, 448, "Vibe-coded websites.", "b", 36, DEEP)
     ax, y, aw = 412, 580, 366; b = y + 66
     subs = [(170, 810, "openai", "OpenAI", "model"), (340, 810, "memory", "Memory", "history"), (510, 810, "pinecone", "Pinecone", "PDFs")]
@@ -196,7 +221,6 @@ def probe():
 # ---------------------------------------------------------------- project art (no text, no numbers)
 W, H = 740, 400  # drawing area plus a 40px margin above and below
 def art(css, seed): return Svg(W, H + 80, "", css, 26, -40, 20, seed)
-PALE = "#c4dff8"
 
 def resume():
     s = art("@keyframes sc{0%{transform:translateY(0);opacity:0}5%,48%{opacity:1}54%,100%{transform:translateY(290px);opacity:0}}.sc{animation:sc 6s ease-in-out infinite}"
@@ -205,7 +229,7 @@ def resume():
     rnd = random.Random(4)
     for x, hot in [(70, 1), (486, 0), (278, 2)]:
         pick = hot == 2
-        s.add(f'<g class="{"up" if pick else "dim"}"><rect x="{x}" y="70" width="184" height="284" rx="16" fill="{DEEP}" opacity=".12"/><rect class="ed" x="{x}" y="58" width="184" height="284" rx="16" fill="{WHITE}" stroke="{BLUE if pick else WHITE}" stroke-width="5"/>')
+        s.add(f'<g class="{"up" if pick else "dim"}"><rect x="{x}" y="70" width="184" height="284" rx="16" fill="{SHADE}" opacity=".12"/><rect class="ed" x="{x}" y="58" width="184" height="284" rx="16" fill="{WHITE}" stroke="{BLUE if pick else WHITE}" stroke-width="5"/>')
         s.add(dots([(x + 32 + i * 15, 92 + j * 15) for i in range(3) for j in range(3)], RAMP[hot + 1 if pick else hot], 5.4))
         s.add(dots([(x + 92 + i * 13, 100 + j * 20) for j in range(2) for i in range(5 - j * 2)], SOFT, 3.6))
         for row in range(9):
@@ -217,7 +241,7 @@ def resume():
 
 def career():
     s = art("@keyframes p{0%{stroke-width:18px}45%,100%{stroke-width:9px}}.p path{animation:p 3s linear infinite;animation-delay:inherit}", 22)
-    s.add(dots([(40 + i * 20, 40 + j * 20) for i in range(34) for j in range(17)], "#b5d7f7", 2.4))
+    s.add(dots([(40 + i * 20, 40 + j * 20) for i in range(34) for j in range(17)], GRID, 2.4))
     knots = [(40, 200), (230, 200), (262, 160), (292, 200), (322, 200), (346, 248), (384, 64), (424, 338), (452, 200), (500, 200), (536, 146), (574, 200), (700, 200)]; pts, carry = [], 0
     for (x1, y1), (x2, y2) in zip(knots, knots[1:]):
         L = math.hypot(x2 - x1, y2 - y1); t = carry
@@ -226,7 +250,7 @@ def career():
     for i in range(0, len(pts), 2):
         g = pts[i:i + 2]; b = min(4, 1 + int(max(abs(y - 200) for _, y in g) / 34))
         s.add(f'<g class="p" style="animation-delay:{i/len(pts)*3-3:.2f}s">{dots(g, RAMP[b], 5)}</g>')
-    s.add(mover("M" + "L".join(f"{x} {y}" for x, y in knots), 3, 0, WHITE, 13)); s.add(mover("M" + "L".join(f"{x} {y}" for x, y in knots), 3, 0, BLUE, 8)); s.save("art-careerpulse.svg")
+    s.add(mover("M" + "L".join(f"{x} {y}" for x, y in knots), 3, 0, STAR, 13)); s.add(mover("M" + "L".join(f"{x} {y}" for x, y in knots), 3, 0, BLUE, 8)); s.save("art-careerpulse.svg")
 
 def soc():
     s = art("@keyframes sh{0%{opacity:0}4%,28%{opacity:1}33%,100%{opacity:0}}.sh{animation:sh 9s infinite both}@keyframes q{0%{r:14px;opacity:.9}100%{r:130px;opacity:0}}.q{animation:q 1.5s ease-out infinite}"
@@ -235,7 +259,7 @@ def soc():
     while len(pts) < 175:
         cx, cy, sd = rnd.choice(cl); x, y = rnd.gauss(cx, sd), rnd.gauss(cy, sd * .8)
         if 34 < x < W - 34 and 20 < y < H - 20 and all(math.dist((x, y), q) > 46 for q in Q) and all(math.dist((x, y), p) > 17 for p in pts): pts.append((x, y))
-    s.add(dots([p for i, p in enumerate(pts) if i % 3], WHITE, 5.5)); s.add(dots(pts[::3], RAMP[1], 5))
+    s.add(dots([p for i, p in enumerate(pts) if i % 3], MIST, 5.5)); s.add(dots(pts[::3], RAMP[1], 5))
     for k, q in enumerate(Q):
         near = sorted(pts, key=lambda p: math.dist(p, q))[:7]; dl = f"animation-delay:{k*3-1}s"
         s.add(f'<g class="sh" style="{dl}"><circle class="q" cx="{q[0]}" cy="{q[1]}" r="60" fill="none" stroke="{BLUE}" stroke-width="3"/>' +
@@ -265,34 +289,34 @@ def sites():
         s.defs += f'<clipPath id="cp"><rect width="{w}" height="{h}" rx="28"/></clipPath><clipPath id="in"><path d="M0 34H{fw}V{fh+18:.0f}a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z"/></clipPath>'
         for k, _ in SITES:
             b = base64.b64encode((HERE / f"shots/{k}.webp").read_bytes()).decode()
-            s.defs += f'<g id="s-{k}"><rect y="14" width="{fw}" height="{fh+34}" rx="18" fill="{DEEP}" opacity=".16"/><rect width="{fw}" height="{fh+34}" rx="16" fill="{WHITE}"/>{dots([(20, 17), (38, 17), (56, 17)], RAMP[0], 5)}<image y="34" width="{fw}" height="{fh}" clip-path="url(#in)" href="data:image/webp;base64,{b}"/></g>'
+            s.defs += f'<g id="s-{k}"><rect y="14" width="{fw}" height="{fh+34}" rx="18" fill="{SHADE}" opacity=".16"/><rect width="{fw}" height="{fh+34}" rx="16" fill="{WHITE}"/>{dots([(20, 17), (38, 17), (56, 17)], RAMP[0], 5)}<image y="34" width="{fw}" height="{fh}" clip-path="url(#in)" href="data:image/webp;base64,{b}"/></g>'
         s.add('<g clip-path="url(#cp)"><g class="sl">')
         for i in range(n + math.ceil(w / step)):
             k, t = SITES[i % n]; x = 40 + i * step
             s.add(f'<use href="#s-{k}" x="{x}" y="{y}"/>'); s.text(x + 78, y + 23, t, "b", 15, SOFT)
         s.add("</g></g>"); s.save(name)
 
-# ---------------------------------------------------------------- certificates: one card each, counts from hassanshahzad.site/certifications
-CERTS = [("AI courses", 14), ("Professional programs", 9), ("Cybersecurity", 6), ("Project and people", 6), ("Programming and data", 5)]
+# ---------------------------------------------------------------- certificates, a few by name (all are on hassanshahzad.site/certifications)
+CERTS = [("Google AI Professional", "Google"), ("AI Fluency for Builders", "Anthropic × CodePath"), ("Generative AI Developer", "HEC Pakistan"),
+         ("Agentic AI Developer", "Pak Angels"), ("Ethics of AI", "UNESCO"), ("Intro to Data Science", "Cisco")]
 
 def certs():
-    total = sum(n for _, n in CERTS); alt = f"{total} certificates: " + ", ".join(f"{t} {n}" for t, n in CERTS) + "."
-    css = "@keyframes c{0%,70%,100%{transform:none}80%{transform:translateY(-8px) rotate(-5deg)}}.c{animation:c 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
-    def card(s, x, y, w, d):
-        h = w * .74
-        s.add(f'<g class="c" style="animation-delay:{d-5:.2f}s"><rect x="{x}" y="{y+4}" width="{w}" height="{h:.1f}" rx="6" fill="{DEEP}" opacity=".15"/><rect x="{x}" y="{y}" width="{w}" height="{h:.1f}" rx="6" fill="{WHITE}"/>'
-              f'<path d="M{x+w*.18:.1f} {y+h*.3:.1f}h{w*.64:.1f}M{x+w*.18:.1f} {y+h*.55:.1f}h{w*.34:.1f}" stroke="{RAMP[0]}" stroke-width="3" stroke-linecap="round"/><circle cx="{x+w*.76:.1f}" cy="{y+h*.68:.1f}" r="{w*.12:.1f}" fill="{BLUE}"/></g>')
-    s = Svg(1200, 470, alt, css, 28, glitter=44, seed=9); ink = s.shine(560)
-    s.text(52, 262, str(total), "d", 200, ink); s.text(62, 324, "certificates, each one", "b", 27); s.text(62, 360, "with a link to verify it", "b", 27)
-    for r, (t, n) in enumerate(CERTS):
-        y = 44 + r * 81; s.text(520, y + 18, t, "b", 20)
-        for i in range(n): card(s, 520 + i * 45, y + 33, 38, r * .25 + i * .09)
+    alt = "20+ certificates, including " + ", ".join(f"{a} from {b}" for a, b in CERTS) + "."
+    css = ("@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.fl{animation:fl 5s ease-in-out infinite}"
+           "@keyframes gl{0%,55%{transform:translateX(-160px) skewX(-20deg)}85%,100%{transform:translateX(460px) skewX(-20deg)}}.gl{animation:gl 6s ease-in-out infinite}")
+    def card(s, k, x, y, w, h, a, b, fa, fb):
+        c = f"cc{k}"; s.defs += f'<clipPath id="{c}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18"/></clipPath>'
+        s.add(f'<g class="fl" style="animation-delay:{-k*.8:.1f}s"><rect x="{x}" y="{y+9}" width="{w}" height="{h}" rx="18" fill="{SHADE}" opacity=".16"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{WHITE}"/>'
+              f'<g clip-path="url(#{c})"><rect class="gl" style="animation-delay:{k*.35-3:.2f}s" x="{x}" y="{y-10}" width="70" height="{h+20}" fill="{BLUE}" opacity=".16"/></g>'
+              f'<path d="M{x+36} {y+h/2+6}l-7 24 13-7 13 7-7-24" fill="{RAMP[1]}"/><circle cx="{x+42}" cy="{y+h/2-6}" r="19" fill="{BLUE}"/>')
+        s.star(x + 42, y + h / 2 - 6, 11, k * .5, 3); s.text(x + 78, y + h / 2 - 3, a, "b", fa); s.text(x + 78, y + h / 2 + fb + 6, b, "t", fb, SOFT); s.add("</g>")
+    s = Svg(1200, 440, alt, css, 28, glitter=44, seed=9); ink = s.shine(560)
+    s.text(48, 238, "20+", "d", 150, ink); s.text(58, 306, "certificates, each one", "b", 27); s.text(58, 342, "with a link to verify it", "b", 27)
+    for k, (a, b) in enumerate(CERTS): card(s, k, 482 + k % 2 * 344, 44 + k // 2 * 122, 328, 100, a, b, 19, 17)
     s.save("certs.svg")
-    s = Svg(640, 960, alt, css, 28, glitter=40, seed=10); ink = s.shine(640)
-    s.text(34, 222, str(total), "d", 210, ink); s.text(43, 288, "certificates, each one", "b", 34); s.text(43, 332, "with a link to verify it", "b", 34)
-    for r, (t, n) in enumerate(CERTS):
-        y = 392 + r * 110; s.text(43, y + 24, t, "b", 28)
-        for i in range(n): card(s, 43 + i * 40, y + 42, 34, r * .25 + i * .09)
+    s = Svg(640, 1130, alt, css, 28, glitter=40, seed=10); ink = s.shine(640)
+    s.text(36, 196, "20+", "d", 170, ink); s.text(43, 262, "certificates, each one", "b", 34); s.text(43, 306, "with a link to verify it", "b", 34)
+    for k, (a, b) in enumerate(CERTS): card(s, k, 40, 350 + k * 126, 560, 106, a, b, 29, 24)
     s.save("certs-narrow.svg")
 
 # ---------------------------------------------------------------- tools in orbit around n8n
@@ -314,14 +338,14 @@ def chip_width(lg, n, size): return width(n, "b", size) + (size * 1.5 if lg else
 def chip(s, lg, n, size):
     """White pill with logo and name, centred on 0,0."""
     ic = size * 1.5 if lg else 0; cw = chip_width(lg, n, size); ch = size * 2.2; box = f'x="{-cw/2:.0f}" width="{cw:.0f}" height="{ch:.0f}" rx="{ch/2:.0f}"'
-    s.add(f'<rect {box} y="{-ch/2+5:.0f}" fill="{DEEP}" opacity=".13"/><rect {box} y="{-ch/2:.0f}" fill="{WHITE}"/>' + (icon(lg, -cw / 2 + size * 1.45, 0, size * 1.1) if lg else ""))
+    s.add(f'<rect {box} y="{-ch/2+5:.0f}" fill="{SHADE}" opacity=".13"/><rect {box} y="{-ch/2:.0f}" fill="{WHITE}"/>' + (icon(lg, -cw / 2 + size * 1.45, 0, size * 1.1) if lg else ""))
     s.text(round(ic / 2, 1), round(size * .35, 1), n, "b", size, NAVY, "middle")
 
 def orbit(name, w, h, rings, size):
     s = Svg(w, h, TOOL_ALT, TOOL_CSS, 28, glitter=44, seed=12); cx, cy = w / 2, h / 2; hub(s, cx, cy, size)
     for (rx, ry, dur, d), items in zip(rings, (INNER, OUTER)):
         p = f"M{cx-rx} {cy}a{rx} {ry} 0 1 {int(d>0)} {2*rx} 0a{rx} {ry} 0 1 {int(d>0)} {-2*rx} 0"
-        s.add(f'<path d="{p}" fill="none" stroke="{WHITE}" stroke-width="4" stroke-dasharray="0 13" stroke-linecap="round"/>')
+        s.add(f'<path d="{p}" fill="none" stroke="{MIST}" stroke-width="4" stroke-dasharray="0 13" stroke-linecap="round"/>')
         for i, (lg, n) in enumerate(items):
             f = i / len(items); a = 2 * math.pi * f
             s.add('<g class="mv">'); chip(s, lg, n, size); s.add(f'<animateMotion dur="{dur}s" begin="{-dur*f:.2f}s" repeatCount="indefinite" path="{p}"/></g>')
@@ -346,7 +370,7 @@ def footer():
         s = Svg(w, h, "Got an idea? Let's build it. Email me.", "@keyframes m{to{transform:translateX(-240px)}}.m{animation:m linear infinite}", 28, glitter=36, seed=14)
         s.defs += f'<clipPath id="cp"><rect width="{w}" height="{h}" rx="28"/></clipPath>'; s.add('<g clip-path="url(#cp)">')
         for r in range(5):
-            s.add(f'<g class="m" style="animation-duration:{15-r*2}s">' + dots([(x, h - 82 + r * 17 + math.sin(x / 240 * 2 * math.pi + r * .9) * 15) for x in range(-12, w + 252, 12)], [WHITE, RAMP[0], RAMP[1], RAMP[2], RAMP[3]][r], 2.6 + r * .5) + "</g>")
+            s.add(f'<g class="m" style="animation-duration:{15-r*2}s">' + dots([(x, h - 82 + r * 17 + math.sin(x / 240 * 2 * math.pi + r * .9) * 15) for x in range(-12, w + 252, 12)], [STAR, RAMP[0], RAMP[1], RAMP[2], RAMP[3]][r], 2.6 + r * .5) + "</g>")
         s.add("</g>"); ink = s.shine(w)
         if w > 700: s.text(56, 106, "Got an idea? Let's build it.", "d", fs, ink)
         else: s.text(40, 100, "Got an idea?", "d", fs, ink); s.text(40, 170, "Let's build it.", "d", fs, ink)
@@ -359,7 +383,8 @@ def button(name, text, hot=False):
 
 if __name__ == "__main__":
     for old in OUT.glob("*.svg"): old.unlink()
-    hero(); probe(); resume(); career(); soc(); feedback(); sites(); certs(); footer()
-    orbit("orbit.svg", 1200, 600, [(275, 140, 46, 1), (490, 240, 72, -1)], 23)
-    rows("orbit-narrow.svg", 640, 624, 27)
-    button("btn-portfolio.svg", "Portfolio", True); button("btn-cv.svg", "CV"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
+    for theme in (DAY, NIGHT):
+        use(theme)
+        hero(); probe(); resume(); career(); soc(); feedback(); sites(); certs(); footer()
+        orbit("orbit.svg", 1200, 600, [(275, 140, 46, 1), (490, 240, 72, -1)], 23); rows("orbit-narrow.svg", 640, 624, 27)
+        button("btn-portfolio.svg", "Portfolio", True); button("btn-cv.svg", "CV"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
