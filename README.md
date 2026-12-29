@@ -95,7 +95,7 @@ I design and ship AI-powered applications from idea to deployment: LLM workflows
 
 Got an idea, a messy workflow or a role that needs an AI engineer? Let's talk.
 
-<a href="https://hassan-portfolio-latest.vercel.app"><img src="assets/btn-portfolio.svg" alt="Portfolio" height="52" /></a>&nbsp;
+<a href="https://hassanshahzad.site/"><img src="assets/btn-portfolio.svg" alt="Portfolio" height="52" /></a>&nbsp;
 <a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="52" /></a>&nbsp;
 <a href="mailto:muhammadhassanshahzad22@gmail.com"><img src="assets/btn-email.svg" alt="Email" height="52" /></a>
 
