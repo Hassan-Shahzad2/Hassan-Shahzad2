@@ -1,11 +1,11 @@
-<p><a href="https://hassanshahzad.site/">
+<p>
 <picture>
 <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/hero-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
-<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI Systems Developer. I build agents and automations in n8n. An animated n8n workflow: a webhook feeds an AI agent, OpenAI, memory and Pinecone plug into it, Supabase logs the chat, and a switch sends the answer by Gmail or as a reply.">
+<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI Systems Developer. Agents and automations in n8n. Five of my workflows take turns building themselves and running: University Counselor, Probe, SOC Memory, Lead Generator and Resume Screening.">
 </picture>
-</a></p>
+</p>
 
 I'm an AI Systems Developer in Karachi. I design agents, retrieval and automations in n8n, then keep improving them as I learn what breaks. I'm studying Computer Science and I'm open to internships and entry-level AI and automation roles.
 
@@ -14,7 +14,7 @@ I'm an AI Systems Developer in Karachi. I design agents, retrieval and automatio
 <a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-night.svg"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
 <a href="mailto:contact.hassanshahzad@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-night.svg"><img src="assets/btn-email.svg" height="44" alt="Email me"></picture></a>
 
-The workflow above is real. It's the agent behind my **University Counselor**, which answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[n8n workflow and code](https://github.com/Hassan-Shahzad2/Info_Holder)**
+The workflows above are real, drawn from the ones I built. The **University Counselor** answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[n8n workflow and code](https://github.com/Hassan-Shahzad2/Info_Holder)**
 
 ## Probe, an AI that runs the first interview
 

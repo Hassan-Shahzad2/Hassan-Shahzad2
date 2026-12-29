@@ -11,12 +11,12 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT, HERE = ROOT / "assets", ROOT / "scripts"
 STAR = "#ffffff"
-DAY = dict(NAVY="#0f2340", BLUE="#2f7fe0", DEEP="#1b5fb0", SOFT="#2f4a6d", WIRE="#8fc1f2", WHITE="#ffffff", SHADE="#1b5fb0", PALE="#c4dff8", GRID="#b5d7f7", MIST="#ffffff", GLINT="#8fd0ff",
+DAY = dict(NAVY="#0f2340", BLUE="#2f7fe0", DEEP="#1b5fb0", SOFT="#2f4a6d", WIRE="#8fc1f2", WHITE="#ffffff", SHADE="#1b5fb0", PALE="#c4dff8", GRID="#b5d7f7", MIST="#ffffff", GLINT="#8fd0ff", INVERT="#ffffff",
            RAMP=["#9ccdfb", "#68b1f7", "#2f7fe0", "#1d5cb0", "#0f2340"], SKY=["#f3f9ff", "#cfe7fe", "#9dcdfb", "#97e4fb", "#6fb2f3"], SUFFIX="")
-NIGHT = dict(NAVY="#f2f8ff", BLUE="#62b0ff", DEEP="#a5d3ff", SOFT="#c3d8f2", WIRE="#4877b5", WHITE="#274b85", SHADE="#040b1d", PALE="#3a5c92", GRID="#27467c", MIST="#4d78b6", GLINT="#5cb8ff",
+NIGHT = dict(NAVY="#f2f8ff", BLUE="#62b0ff", DEEP="#a5d3ff", SOFT="#c3d8f2", WIRE="#4877b5", WHITE="#274b85", SHADE="#040b1d", PALE="#3a5c92", GRID="#27467c", MIST="#4d78b6", GLINT="#5cb8ff", INVERT="#0f2340",
              RAMP=["#3d6db0", "#4b90de", "#62b0ff", "#a5d3ff", "#f2f8ff"], SKY=["#0b1737", "#12295a", "#1f4c90", "#2b6fae", "#2c66b0"], SUFFIX="-night")
 
-BRIGHT = {"postgresql": "#9db9ff", "python": "#8cc4f5", "typescript": "#7dbdf7", "react": "#61dafb"}  # logos that need lifting at night
+BRIGHT = {"postgresql": "#9db9ff", "python": "#8cc4f5", "typescript": "#7dbdf7", "react": "#61dafb", "googleforms": "#c3a6ff", "googlemaps": "#86b4ff", "googlesheets": "#4fd08c"}  # logos that need lifting at night
 
 def use(theme): globals().update(theme)
 use(DAY)
@@ -45,9 +45,15 @@ class Svg:
     """A sky panel with glitter; everything else is drawn on top."""
     def __init__(s, w, h, label="", css="", radius=24, top=0, glitter=26, seed=1):
         s.w, s.h, s.label, s.css, s.radius, s.top, s.body, s.used, s.defs = w, h, label, css, radius, top, [], {}, ""
-        rnd = random.Random(seed)
-        for _ in range(glitter):
-            s.star(rnd.uniform(14, w - 14), top + rnd.uniform(14, h - 14), (z := rnd.choice([3, 4, 5, 6, 9, 13])), rnd.uniform(0, 5), rnd.uniform(2.4, 5), "#68b1f7" if z < 5 and rnd.random() < .5 else STAR)
+        s.glitter, s.seed, s.boxes = glitter, seed, []
+    def stars(s):
+        """Glitter that keeps clear of every piece of text."""
+        rnd = random.Random(s.seed); body, s.body = s.body, []; tries = 0
+        while len(s.body) < s.glitter and tries < 4000:
+            tries += 1; x, y, z = rnd.uniform(14, s.w - 14), s.top + rnd.uniform(14, s.h - 14), rnd.choice([3, 4, 5, 6, 9, 13])
+            if any(a - z - 6 < x < c + z + 6 and b - z - 5 < y < d + z + 5 for a, b, c, d in s.boxes): continue
+            s.star(x, y, z, rnd.uniform(0, 5), rnd.uniform(2.4, 5), "#68b1f7" if z < 5 and rnd.random() < .5 else STAR)
+        s.body += body
     def add(s, x): s.body.append(x)
     def star(s, x, y, r, delay=0, dur=3.5, fill=STAR):
         q = r * .16
@@ -55,6 +61,7 @@ class Svg:
     def text(s, x, y, t, k="t", size=20, fill=None, anchor="start"):
         fill = fill or NAVY
         s.used.setdefault(k, set()).update(t)
+        w = width(t, k, size); x0 = x - (w / 2 if anchor == "middle" else 0); s.boxes.append((x0, y - size * .8, x0 + w, y + size * .25))
         t = t.replace("&", "&amp;").replace("<", "&lt;")
         s.add(f'<text class="{k}" x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{t}</text>')
     def shine(s, w):
@@ -64,6 +71,7 @@ class Svg:
                    f'<animateTransform attributeName="gradientTransform" type="translate" values="{-w} 0;{w} 0;{w} 0" keyTimes="0;.55;1" dur="7s" repeatCount="indefinite"/></linearGradient>')
         return "url(#sh)"
     def save(s, name):
+        s.stars()
         css = "".join(embed(k, c) for k, c in s.used.items()) + "@keyframes tw{0%,100%{transform:scale(.25);opacity:.15}50%{transform:none;opacity:1}}.tw{transform-box:fill-box;transform-origin:center}" + s.css
         css += ".still{display:none}@media(prefers-reduced-motion:reduce){*{animation:none!important}.mv{display:none}.still{display:inline}}"
         r = f'y="{s.top}" width="{s.w}" height="{s.h}" rx="{s.radius}"'
@@ -85,7 +93,9 @@ LINES = {  # simple 24x24 line icons for things without a logo
     "memory": "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
     "switch": "M3 12h6M9 12c5 0 4-6 9-6h3M9 12c5 0 4 6 9 6h3M18 3l3 3-3 3M18 15l3 3-3 3",
     "reply": "M4 4h16v12H10l-5 4v-4H4zM9 10h6",
-    "pinecone": "M12 3v18M12 3l-3 3M12 3l3 3M12 11L6 8M12 11l6-3M12 17l-7-3M12 17l7-3", "agent": "M6 9h12v9H6zM12 9V5M12 5h.01M9.5 13h.01M14.5 13h.01M3 12v3M21 12v3"}
+    "pinecone": "M12 3v18M12 3l-3 3M12 3l3 3M12 11L6 8M12 11l6-3M12 17l-7-3M12 17l7-3", "file": "M14 2H6v20h12V6zM14 2v4h4M9 12h6M9 16h6", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+    "globe": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", "chip": "M7 7h10v10H7zM10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4",
+    "agent": "M6 9h12v9H6zM12 9V5M12 5h.01M9.5 13h.01M14.5 13h.01M3 12v3M21 12v3"}
 
 def icon(name, x, y, size, colour=None):
     k = size / 24; at = f'transform="translate({x-size/2:.1f} {y-size/2:.1f}) scale({k:.3f})"'
@@ -96,42 +106,116 @@ def tile(x, y, name, size=84, round_=False):
     r = size / 2 if round_ else size * .26; box = f'x="{x-size/2}" width="{size}" height="{size}" rx="{r:.0f}"'
     return (f'<rect {box} y="{y-size/2+9}" fill="{SHADE}" opacity=".13"/><rect class="edge" {box} y="{y-size/2}" fill="{WHITE}"/>' + icon(name, x, y, size * .5))
 
-# ---------------------------------------------------------------- hero: tools plug into the agent
-CYCLE = 14
-HERO_CSS = f".wire{{stroke-dasharray:1 1}}.run{{animation:run {CYCLE}s linear -7s infinite}}@keyframes run{{0%,44%{{opacity:0}}48%,92%{{opacity:1}}95%,100%{{opacity:0}}}}"
+# ---------------------------------------------------------------- hero: real workflows build themselves, run, and hand over to the next
+SLOT = 11  # seconds each workflow is on screen
 
-def plug(s, k, at, dx, dy, body, wire="", dash=False):
-    """Item k floats free, snaps onto the canvas at `at` percent, stays, then lets go at the end of the cycle."""
-    s.css += (f"@keyframes p{k}{{0%,{at}%{{transform:translate({dx}px,{dy}px) rotate({6 if k%2 else -6}deg);opacity:.5}}{at+5}%{{transform:scale(1.09);opacity:1}}{at+7}%,94%{{transform:none;opacity:1}}100%{{transform:translate({dx}px,{dy}px) rotate({6 if k%2 else -6}deg);opacity:.5}}}}"
-              f".p{k}{{animation:p{k} {CYCLE}s cubic-bezier(.4,0,.2,1) -7s infinite;transform-box:fill-box;transform-origin:center}}")
-    if wire:
-        s.css += f"@keyframes w{k}{{0%,{at+4}%{{stroke-dashoffset:1}}{at+9}%,94%{{stroke-dashoffset:0}}97%,100%{{stroke-dashoffset:1}}}}.w{k}{{animation:w{k} {CYCLE}s ease -7s infinite}}"
-        s.add(f'<path class="wire w{k}" pathLength="1" d="{wire}" fill="none" stroke="{BLUE if dash else NAVY}" stroke-width="3.5" stroke-linecap="round"/>')
-    s.top_layer.append(f'<g class="p{k}">{body}</g>')
+# Every node: key, icon, label, note, desktop x/y, phone column/row. "card" is the wide node with text inside, "sub" a tool plugged into another node.
+FLOWS = [
+    dict(name="University Counselor", what="answers admission questions from official PDFs", nodes=[
+        ("in", "webhook", "Webhook", "student asks", 110, 452, 0, 0), ("ai", "agent", "AI Agent", "answers from the docs", 412, 452, 1, 0, "card"),
+        ("m", "openai", "OpenAI", "chat model", 247, 678, 0, 1, "sub"), ("h", "memory", "Memory", "past messages", 412, 678, 1, 1, "sub"), ("p", "pinecone", "Pinecone", "searches the PDFs", 577, 678, 2, 1, "sub"),
+        ("s", "supabase", "Supabase", "logs the chat", 692, 452, 2, 0), ("q", "switch", "Switch", "email wanted?", 872, 452, 2, 2), ("g", "gmail", "Gmail", "sends details", 1076, 402, 1, 2), ("r", "reply", "Reply", "back in the chat", 1076, 598, 0, 2)],
+        edges=["in ai", "m ai", "h ai", "p ai", "ai s", "s q", "q g", "q r wide", "g r narrow"]),
+    dict(name="Probe", what="one turn of a voice interview", nodes=[
+        ("in", "webhook", "Webhook", "answer arrives", 110, 452, 0, 0), ("s", "supabase", "Supabase", "gets the session", 272, 452, 1, 0), ("p", "pinecone", "Pinecone", "finds CV details", 434, 452, 2, 0),
+        ("e", "openai", "OpenAI", "embeddings", 434, 678, None, None, "sub"), ("ai", "openai", "Evaluator", "scores, asks next", 690, 452, 2, 1, "card"), ("q", "switch", "Check", "first question?", 912, 452, 1, 1),
+        ("d", "supabase", "Supabase", "saves the turn", 1076, 402, 0, 1), ("r", "reply", "Respond", "next question", 1076, 598, 0, 2)],
+        edges=["in s", "s p", "e p", "p ai", "ai q", "q d", "q r", "d r"]),
+    dict(name="SOC Memory", what="recognises security incidents it has seen before", nodes=[
+        ("in", "webhook", "Webhook", "report dropped", 92, 452, 0, 0), ("ai", "openai", "Classifier", "names the threat", 302, 452, 1, 0, "card"), ("a", "shield", "AbuseIPDB", "checks the IP", 502, 452, 2, 0),
+        ("p", "pinecone", "Pinecone", "finds old cases", 648, 452, 2, 1), ("e", "openai", "OpenAI", "embeddings", 648, 678, None, None, "sub"), ("q", "switch", "Switch", "seen before?", 792, 452, 1, 1),
+        ("c", "openai", "Compare", "with old cases", 944, 384, 0, 1), ("n", "openai", "New threat", "writes a playbook", 944, 598, 1, 2), ("g", "gmail", "Gmail", "sends the alert", 1108, 490, 0, 2)],
+        edges=["in ai", "ai a", "a p", "e p", "p q", "q c", "q n", "c g", "n g"]),
+    dict(name="Lead Generator", what="finds businesses and writes the first email", nodes=[
+        ("in", "googleforms", "Form", "who to find", 90, 452, 0, 0), ("m", "googlemaps", "Maps", "finds places", 232, 452, 1, 0), ("w", "globe", "Website", "opens each one", 374, 452, 2, 0),
+        ("c", "code", "Code", "finds the email", 516, 452, 2, 1), ("s", "googlesheets", "Sheets", "saves the lead", 658, 452, 1, 1), ("ai", "agent", "AI Writer", "writes the email", 878, 452, 0, 1, "card"),
+        ("o", "openai", "OpenAI", "chat model", 878, 678, None, None, "sub"), ("g", "gmail", "Gmail", "sends it", 1100, 452, 0, 2)],
+        edges=["in m", "m w", "w c", "c s", "s ai", "o ai", "ai g"]),
+    dict(name="Resume Screening", what="reads every CV and replies to every candidate", nodes=[
+        ("in", "webhook", "Webhook", "candidate applies", 110, 452, 0, 0), ("f", "file", "PDF", "reads the CV", 282, 452, 1, 0), ("ai", "agent", "AI Screening", "scores against the job", 540, 452, 2, 0, "card"),
+        ("o", "chip", "Groq", "fast LLM", 540, 678, None, None, "sub"), ("s", "supabase", "Supabase", "saves the result", 782, 452, 2, 1), ("q", "switch", "Switch", "good fit?", 930, 452, 1, 1),
+        ("y", "gmail", "Gmail", "shortlisted", 1086, 402, 0, 1), ("n", "gmail", "Gmail", "not selected", 1086, 598, 1, 2)],
+        edges=["in f", "f ai", "o ai", "ai s", "s q", "q y", "q n"]),
+]
+
+def hero_css(n):
+    """One set of keyframes, shared by all workflows; each workflow just starts later."""
+    T = SLOT * n; pc = lambda sec: f"{sec/T*100:.3f}%"; out, gone = SLOT - .75, SLOT - .1
+    css = f".wf *{{animation-duration:{T}s;animation-iteration-count:infinite;animation-delay:inherit}}.nd,.ck{{transform-box:fill-box;transform-origin:center}}.wire{{stroke-dasharray:1 1}}"
+    css += f"@keyframes cap{{0%{{opacity:0;transform:translateY(12px)}}{pc(.5)},{pc(out)}{{opacity:1;transform:none}}{pc(gone)},100%{{opacity:0;transform:translateY(-10px)}}}}.cap{{animation-name:cap}}"
+    css += f"@keyframes run{{0%,{pc(5)}{{opacity:0}}{pc(5.3)},{pc(out-.2)}{{opacity:1}}{pc(out)},100%{{opacity:0}}}}.run{{animation-name:run}}"
+    css += f"@keyframes on{{0%{{opacity:.3}}{pc(.4)},{pc(out)}{{opacity:1}}{pc(gone)},100%{{opacity:.3}}}}.on{{animation-name:on}}"
+    for k in range(9):
+        a = .2 + k * .48; c = 5.4 + k * .38
+        css += (f"@keyframes n{k}{{0%,{pc(a)}{{opacity:0;transform:translate({(-1)**k*16}px,34px) scale(.7) rotate({(-1)**k*7}deg)}}{pc(a+.45)}{{opacity:1;transform:scale(1.1)}}{pc(a+.7)},{pc(out)}{{opacity:1;transform:none}}{pc(gone)},100%{{opacity:0;transform:translateY(-14px)}}}}.n{k}{{animation-name:n{k}}}"
+                f"@keyframes w{k}{{0%,{pc(a+.4)}{{stroke-dashoffset:1;opacity:1}}{pc(a+.95)},{pc(out)}{{stroke-dashoffset:0;opacity:1}}{pc(gone)}{{stroke-dashoffset:0;opacity:0}}{pc(gone+.05)},100%{{stroke-dashoffset:1;opacity:0}}}}.w{k}{{animation-name:w{k}}}"
+                f"@keyframes c{k}{{0%,{pc(c)}{{opacity:0;transform:scale(0)}}{pc(c+.25)}{{opacity:1;transform:scale(1.35)}}{pc(c+.45)},{pc(out)}{{opacity:1;transform:none}}{pc(gone)},100%{{opacity:0;transform:scale(0)}}}}.c{k}{{animation-name:c{k}}}")
+    return css + "@media(prefers-reduced-motion:reduce){.wf:not(.first){display:none}}"
+
+def captured(s, fn):
+    n = len(s.body); fn(); out = "".join(s.body[n:]); del s.body[n:]; return out
 
 def label(s, x, y, a, b="", size=22, sub=18):
     s.text(x, y, a, "b", size, NAVY, "middle")
     if b: s.text(x, y + sub * 1.3, b, "t", sub, SOFT, "middle")
 
-def take_label(s, *a):
-    """Same as label(), but returns the markup so it can move with its tile."""
-    n = len(s.body); label(s, *a); out = "".join(s.body[n:]); del s.body[n:]; return out
+SHORT = {"answers from the docs": "reads the docs", "searches the PDFs": "PDF search", "scores against the job": "scores the fit", "finds CV details": "CV search", "scores, asks next": "scores, asks", "opens each one": "opens it", "writes the email": "writes it", "with old cases": "old cases", "saves the turn": "saves it"}  # phone notes
 
-def agent(x, y, w, h, s, size):
-    s.add(f'<rect x="{x-w/2}" y="{y-h/2+12}" width="{w}" height="{h}" rx="26" fill="{SHADE}" opacity=".15"/><rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="26" fill="{WHITE}" stroke="{BLUE}" stroke-width="4"/>'
-          f'<rect class="halo" x="{x-w/2-9}" y="{y-h/2-9}" width="{w+18}" height="{h+18}" rx="34" fill="none" stroke="{BLUE}" stroke-width="3"/>' + icon("agent", x - w / 2 + 58, y, 58, BLUE))
-    s.css += "@keyframes halo{0%{opacity:.7;transform:none}100%{opacity:0;transform:scale(1.09,1.2)}}.halo{animation:halo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}"
-    s.text(x - w / 2 + 102, y - 2, "AI Agent", "b", size); s.text(x - w / 2 + 102, y + size * .95, "answers from the docs", "t", round(size * .6), SOFT)
+def draw_flow(s, f, i, total, phone):
+    size, la, lb, gap = (92, 27, 22, 35) if phone else (84, 22, 18, 30); box = {}
+    items = [n for n in f["nodes"] if not (phone and n[6] is None)]
+    for k, n in enumerate(items):
+        kind = n[8] if len(n) > 8 else "tile"; x, y = ((112, 320, 528)[n[6]], 552 + n[7] * 200) if phone else n[4:6]
+        w, h = (324 if n[2] != "AI Screening" else 330, 118) if kind == "card" and not phone else (size, size)
+        if kind == "card" and not phone: w = {"University Counselor": 324, "Probe": 288, "SOC Memory": 270, "Lead Generator": 270, "Resume Screening": 322}[f["name"]]
+        box[n[0]] = dict(x=x, y=y, w=w, h=h, k=k, kind=kind, foot=y + h / 2 if kind == "card" and not phone else y + h / 2 + gap + lb * 1.6, icon=n[1], a=n[2], b=SHORT.get(n[3], n[3]) if phone else n[3])
+    def path(a, b):
+        A, B = box[a], box[b]
+        if A["kind"] == "sub":  # a tool plugs in from below
+            off = max(-90, min(90, (A["x"] - B["x"]) * .5)) if B["kind"] == "card" and not phone else (A["x"] - B["x"]) * .12
+            return f"M{B['x']+off:.0f} {B['foot']:.0f}C{B['x']+off:.0f} {B['foot']+50:.0f} {A['x']} {A['y']-A['h']/2-46:.0f} {A['x']} {A['y']-A['h']/2:.0f}"
+        d = 1 if B["x"] >= A["x"] else -1; x1, x2 = A["x"] + d * A["w"] / 2, B["x"] - d * B["w"] / 2
+        if A["x"] == B["x"]:  # around the outside to the row below
+            e = 1 if A["x"] > s.w / 2 else -1; x1 = A["x"] + e * A["w"] / 2; far = A["x"] + e * (A["w"] / 2 + (56 if phone else 62))
+            return f"M{x1:.0f} {A['y']}C{far:.0f} {A['y']} {far:.0f} {B['y']} {x1:.0f} {B['y']}"
+        if A["y"] == B["y"]: return f"M{x1:.0f} {A['y']}H{x2:.0f}"
+        if phone: return f"M{A['x']} {A['foot']:.0f}C{A['x']} {B['y']} {A['x']} {B['y']} {x2:.0f} {B['y']}"
+        m = (x1 + x2) / 2; return f"M{x1:.0f} {A['y']}C{m:.0f} {A['y']} {m:.0f} {B['y']} {x2:.0f} {B['y']}"
+    delay = i * SLOT - 9.4 - (SLOT * total if i else 0)  # opens on a finished, running workflow
+    s.add(f'<g class="wf{"" if i else " first"}" style="animation-delay:{delay:.1f}s">'); runs = []
+    for e in f["edges"]:
+        a, b, *only = e.split()
+        if a not in box or b not in box or (only and only[0] != ("narrow" if phone else "wide")): continue
+        p = path(a, b); sub = box[a]["kind"] == "sub"; k = max(box[a]["k"], box[b]["k"])
+        s.add(f'<path class="wire w{k}" pathLength="1" d="{p}" fill="none" stroke="{BLUE if sub else NAVY}" stroke-width="3.5" stroke-linecap="round"/>')
+        runs += [mover(p, 1.5, -q * .75, BLUE if not sub else RAMP[1], (7 if phone else 6.5) if not sub else 5) for q in range(1 if not sub else 2)]
+    s.add('<g class="run">' + "".join(runs) + "</g>")
+    for n in box.values():
+        x, y, w, h = n["x"], n["y"], n["w"], n["h"]
+        if n["kind"] == "card" and not phone:
+            def body():
+                s.add(f'<rect x="{x-w/2}" y="{y-h/2+11}" width="{w}" height="{h}" rx="26" fill="{SHADE}" opacity=".15"/><rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="26" fill="{WHITE}" stroke="{BLUE}" stroke-width="4"/>' + icon(n["icon"], x - w / 2 + 52, y, 52))
+                s.text(x - w / 2 + 92, y - 2, n["a"], "b", 28); s.text(x - w / 2 + 92, y + 26, n["b"], "t", 17.5, SOFT)
+        else:
+            def body():
+                s.add(tile(x, y, n["icon"], size, n["kind"] == "sub") + (f'<rect x="{x-size/2}" y="{y-size/2}" width="{size}" height="{size}" rx="{size*.26:.0f}" fill="none" stroke="{BLUE}" stroke-width="4"/>' if n["kind"] == "card" else ""))
+                label(s, x, y + size / 2 + gap, n["a"], n["b"], la, lb)
+        s.add(f'<g class="nd n{n["k"]}">{captured(s, body)}</g>')
+        cx, cy = x + w / 2 - 5, y - h / 2 + 5
+        if n["kind"] != "sub": s.add(f'<g class="ck c{n["k"]}"><circle cx="{cx}" cy="{cy}" r="13" fill="#1fae6b" stroke="{WHITE}" stroke-width="3"/><path d="M{cx-5} {cy}l3.6 3.8 6.6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    # caption and progress, in step with the workflow
+    if phone:
+        cap = captured(s, lambda: (s.text(124, 1172, f["name"], "b", 30), s.text(124, 1208, f["what"], "t", 21.5, SOFT)))
+    else:
+        cap = captured(s, lambda: (s.text(128, 814, f["name"], "b", 25), s.text(128 + width(f["name"], "b", 25) + 16, 814, f["what"], "t", 21, SOFT)))
+    px, py = (44 + i * 34, 1246) if phone else (1010 + i * 28, 806)
+    s.add(f'<g class="cap">{cap}</g><circle class="on" cx="{px}" cy="{py}" r="7" fill="{BLUE}" opacity="{1 if not i else .3}"/></g>')
 
-def flow(s, W, A, subs, chain, wires, pulses, lab):
-    """W webhook, A agent (x,y,w,h), subs (round tool nodes), chain (nodes after the agent)."""
-    size = lab["tile"]; k = 0; s.top_layer = []
-    lb = lambda x, y, a, b: take_label(s, x, y + size / 2 + lab["gap"], a, b, lab["a"], lab["b"])
-    plug(s, k, 4, -30, -50, tile(*W, "webhook", size) + lb(*W, "Webhook", "student asks"), wires["in"]); k += 1
-    for (x, y, n, a, b), wd in zip(subs, wires["subs"]): plug(s, k, 8 + k * 4, (k - 2) * 24, 34, tile(x, y, n, size, True) + lb(x, y, a, b), wd, True); k += 1
-    for (x, y, n, a, b), wd in zip(chain, wires["chain"]): plug(s, k, 8 + k * 4, 14, 30 if k in (4, 7) else -38, tile(x, y, n, size) + lb(x, y, a, b), wd); k += 1
-    s.add('<g class="run">' + "".join(mover(p, d, -i * d / n, c, r) for p, d, n, c, r in pulses for i in range(n)) + "</g>" + "".join(s.top_layer))
-    agent(*A, s, lab["agent"])
+def tagline(s, x, y, size):
+    """The n8n line sits on its own solid pill, so the background can't swallow it."""
+    t = "Agents and automations in n8n"; w = width(t, "b", size) + size * 3.3; h = size * 2.1
+    s.add(f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h:.0f}" rx="{h/2:.0f}" fill="{NAVY}"/>' + icon("n8n", x + size * 1.45, y + h / 2, size * 1.35))
+    s.text(x + size * 2.55, round(y + h / 2 + size * .36, 1), t, "b", size, INVERT)
 
 def sky_light(s, x, y, R):
     """A small sun by day; a crescent moon and shooting stars by night."""
@@ -148,38 +232,21 @@ def sky_light(s, x, y, R):
             s.add(f'<path class="shoot" style="animation-delay:{k*4.3-1:.1f}s" d="M{sx:.0f} {sy}l110 -50" stroke="url(#tail)" stroke-width="3.5" stroke-linecap="round"/>')
 
 def hero():
-    alt = ("Muhammad Hassan Shahzad. AI Systems Developer, building agents and automations in n8n. Animation of a real workflow: a webhook feeds an AI agent, "
-           "OpenAI, memory and Pinecone plug into it, then Supabase logs the chat and a switch sends the answer by Gmail or as a reply.")
-    s = Svg(1200, 860, alt, HERO_CSS, 28, glitter=64, seed=5)
-    fs = 1080 / width("Muhammad Hassan", "d", 1); ink = s.shine(1200)
-    s.text(56, 132, "Muhammad Hassan", "d", round(fs, 1), ink); s.text(56, 132 + fs * 1.12, "Shahzad", "d", round(fs, 1), ink)
-    sky_light(s, 1052, 232, 42)
-    s.text(60, 302, "AI Systems Developer", "b", 38, DEEP); s.text(60 + width("AI Systems Developer", "b", 38) + 22, 302, "Agents and automations in n8n", "t", 25, SOFT)
-    y = 452; ax, aw = 412, 324; b = y + 59
-    subs = [(247, 678, "openai", "OpenAI", "chat model"), (412, 678, "memory", "Memory", "past messages"), (577, 678, "pinecone", "Pinecone", "searches the PDFs")]
-    chain = [(692, y, "supabase", "Supabase", "logs the chat"), (872, y, "switch", "Switch", "email wanted?"), (1086, 402, "gmail", "Gmail", "sends the answer"), (1086, 598, "reply", "Reply", "back in the chat")]
-    wires = {"in": f"M152 {y}H{ax-aw/2}", "subs": [f"M{ax+(i-1)*80} {b}C{ax+(i-1)*80} {b+70} {x} {b+50} {x} 636" for i, (x, *_) in enumerate(subs)],
-             "chain": [f"M{ax+aw/2} {y}H650", f"M734 {y}H830", f"M914 {y}C980 {y} 980 402 1044 402", f"M914 {y}C990 {y} 970 598 1044 598"]}
-    main = f"M152 {y}H914C980 {y} 980 402 1044 402"
-    flow(s, (110, y), (ax, y, aw, 118), subs, chain, wires, [(main, 4.2, 5, BLUE, 7), (f"M660 {y}H914C990 {y} 970 598 1044 598", 2.6, 2, RAMP[1], 7)] + [(w, 1.5, 2, RAMP[1], 5.5) for w in wires["subs"]],
-         dict(tile=84, gap=30, a=22, b=18, agent=29))
-    s.add(icon("n8n", 722, 790, 62)); s.text(766, 798, "University Counselor, a workflow I built in n8n", "t", 18.5, SOFT)
-    s.save("hero.svg")
-
-    s = Svg(640, 1330, alt, HERO_CSS, 28, glitter=52, seed=8)
-    fs = 556 / width("Muhammad", "d", 1); ink = s.shine(640)
-    for i, w in enumerate(["Muhammad", "Hassan", "Shahzad"]): s.text(40, 116 + i * fs * 1.12, w, "d", round(fs, 1), ink)
-    sky_light(s, 556, 330, 36)
-    s.text(43, 402, "AI Systems Developer", "b", 41, DEEP); s.text(43, 446, "Agents and automations in n8n", "t", 29, SOFT)
-    ax, y, aw = 412, 580, 366; b = y + 66
-    subs = [(170, 810, "openai", "OpenAI", "model"), (340, 810, "memory", "Memory", "history"), (510, 810, "pinecone", "Pinecone", "PDFs")]
-    chain = [(120, 1080, "supabase", "Supabase", "logs it"), (320, 1080, "switch", "Switch", "email?"), (520, 1080, "gmail", "Gmail", "sends it")]
-    wires = {"in": f"M148 {y}H{ax-aw/2}", "subs": [f"M{ax+(i-1)*100} {b}C{ax+(i-1)*100} {b+60} {x} {b+50} {x} 762" for i, (x, *_) in enumerate(subs)],
-             "chain": [f"M{ax+aw/2} {y+40}C660 {y+130} 630 960 560 965H180Q120 965 120 1032", "M168 1080H272", "M368 1080H472"]}
-    flow(s, (100, y), (ax, y, aw, 132), subs, chain, wires, [(f"M148 {y}H{ax-aw/2}", 1.4, 2, BLUE, 8), (wires["chain"][0], 3.4, 4, BLUE, 8), ("M168 1080H472", 1.8, 2, BLUE, 8)] + [(w, 1.5, 2, RAMP[1], 6) for w in wires["subs"]],
-         dict(tile=96, gap=36, a=27, b=23, agent=35))
-    s.add(icon("n8n", 76, 1264, 66)); s.text(124, 1258, "University Counselor,", "b", 25, NAVY); s.text(124, 1290, "a workflow I built in n8n", "t", 24, SOFT)
-    s.save("hero-narrow.svg")
+    alt = "Muhammad Hassan Shahzad, AI Systems Developer. Agents and automations in n8n. Five of my workflows take turns building themselves node by node and running: " + ", ".join(f["name"] for f in FLOWS) + "."
+    for phone in (False, True):
+        s = Svg(*((640, 1286) if phone else (1200, 860)), alt, hero_css(len(FLOWS)), 28, glitter=46 if phone else 56, seed=8 if phone else 5)
+        ink = s.shine(s.w)
+        if phone:
+            fs = 556 / width("Muhammad", "d", 1)
+            for i, w in enumerate(["Muhammad", "Hassan", "Shahzad"]): s.text(40, 116 + i * fs * 1.12, w, "d", round(fs, 1), ink)
+            sky_light(s, 556, 322, 34); s.text(43, 396, "AI Systems Developer", "b", 41, DEEP); tagline(s, 42, 420, 25)
+        else:
+            fs = 1080 / width("Muhammad Hassan", "d", 1)
+            s.text(56, 132, "Muhammad Hassan", "d", round(fs, 1), ink); s.text(56, 132 + fs * 1.12, "Shahzad", "d", round(fs, 1), ink)
+            sky_light(s, 1080, 218, 40); s.text(60, 304, "AI Systems Developer", "b", 38, DEEP); tagline(s, 60 + width("AI Systems Developer", "b", 38) + 24, 268, 23)
+        s.add(icon("n8n", 82, 1180 if phone else 806, 66 if phone else 58))
+        for i, f in enumerate(FLOWS): draw_flow(s, f, i, len(FLOWS), phone)
+        s.save("hero-narrow.svg" if phone else "hero.svg")
 
 # ---------------------------------------------------------------- Probe: one interview turn
 STEPS = [("webhook", "Webhook", "answer arrives"), ("supabase", "Supabase", "gets the session"), ("pinecone", "Pinecone", "finds CV details"),
