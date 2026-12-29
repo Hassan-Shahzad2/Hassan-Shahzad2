@@ -51,7 +51,7 @@ n8n, Groq, Supabase, Gmail API, React<br>
 A memory for security teams. Past incident reports become vectors, so when a similar alert fires, the old investigation comes back with it.
 
 n8n, OpenAI embeddings, Pinecone, Supabase<br>
-**[Code](https://github.com/Hassan-Shahzad2/Soc_Security)**
+**[n8n workflow and code](https://github.com/Hassan-Shahzad2/Soc_Security)**
 
 <br clear="all"><br>
 
