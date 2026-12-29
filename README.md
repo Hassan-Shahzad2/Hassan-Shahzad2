@@ -3,22 +3,22 @@
 <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-night.svg">
 <source media="(max-width: 640px)" srcset="assets/hero-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
-<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad. AI agents with n8n, and vibe-coded websites. An animated n8n workflow: a webhook feeds an AI agent, OpenAI, memory and Pinecone plug into it, Supabase logs the chat, and a switch sends the answer by Gmail or as a reply.">
+<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI Systems Developer. I build agents and automations in n8n. An animated n8n workflow: a webhook feeds an AI agent, OpenAI, memory and Pinecone plug into it, Supabase logs the chat, and a switch sends the answer by Gmail or as a reply.">
 </picture>
 </a></p>
 
-I build AI agents and automations in n8n, and I vibe-code the websites that go with them. I'm a Computer Science student in Karachi, open to internships and entry-level AI, automation and development roles.
+I'm an AI Systems Developer in Karachi. I design agents, retrieval and automations in n8n, then keep improving them as I learn what breaks. I'm studying Computer Science and I'm open to internships and entry-level AI and automation roles.
 
 <a href="https://hassanshahzad.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-night.svg"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></picture></a>
 <a href="https://hassanshahzad.site/Muhammad_Hassan_Shahzad_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-night.svg"><img src="assets/btn-cv.svg" height="44" alt="CV"></picture></a>
 <a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-night.svg"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
 <a href="mailto:contact.hassanshahzad@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-night.svg"><img src="assets/btn-email.svg" height="44" alt="Email me"></picture></a>
 
-The workflow above is real. It's the agent behind my **University Counselor**, which answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[Code](https://github.com/Hassan-Shahzad2/Info_Holder)**
+The workflow above is real. It's the agent behind my **University Counselor**, which answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[n8n workflow and code](https://github.com/Hassan-Shahzad2/Info_Holder)**
 
 ## Probe, an AI that runs the first interview
 
-Upload a CV and talk to it. Probe asks questions about your own projects, scores each answer and gives recruiters a ranked shortlist. It runs on nine n8n workflows, each with one job. This is the one that handles a single answer:
+Upload a CV and talk to it. Probe asks questions about your own projects, scores each answer and gives recruiters a ranked shortlist. I built it as nine n8n workflows, each with one job, and kept refining them over the months. This is the one that handles a single answer:
 
 <p><a href="https://hassanshahzad.site/work/interview-screener">
 <picture>
@@ -29,7 +29,7 @@ Upload a CV and talk to it. Probe asks questions about your own projects, scores
 </picture>
 </a></p>
 
-**[Try it live](https://probe-app-pi.vercel.app)** · **[Case study](https://hassanshahzad.site/work/interview-screener)** · **[Code](https://github.com/Hassan-Shahzad2/probe-app)**
+**[Try it live](https://probe-app-pi.vercel.app)** · **[Case study](https://hassanshahzad.site/work/interview-screener)** · **[n8n workflows](https://github.com/Hassan-Shahzad2/probe-app/tree/main/n8n)** · **[Code](https://github.com/Hassan-Shahzad2/probe-app)**
 
 ## More n8n automations
 
@@ -77,9 +77,9 @@ n8n, Groq, Supabase, Gmail API<br>
 
 <br clear="all"><br>
 
-## Vibe-coded websites
+## Live projects
 
-I set the idea and the design, build with AI assistance, and keep polishing until it's live.
+My focus is the AI and the workflows behind these. I build the interfaces with the help of AI tools.
 
 <p><a href="https://hassanshahzad.site/">
 <picture>

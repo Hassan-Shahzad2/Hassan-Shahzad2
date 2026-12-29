@@ -148,13 +148,13 @@ def sky_light(s, x, y, R):
             s.add(f'<path class="shoot" style="animation-delay:{k*4.3-1:.1f}s" d="M{sx:.0f} {sy}l110 -50" stroke="url(#tail)" stroke-width="3.5" stroke-linecap="round"/>')
 
 def hero():
-    alt = ("Muhammad Hassan Shahzad. AI agents with n8n, and vibe-coded websites. Animation of a real workflow: a webhook feeds an AI agent, "
+    alt = ("Muhammad Hassan Shahzad. AI Systems Developer, building agents and automations in n8n. Animation of a real workflow: a webhook feeds an AI agent, "
            "OpenAI, memory and Pinecone plug into it, then Supabase logs the chat and a switch sends the answer by Gmail or as a reply.")
     s = Svg(1200, 860, alt, HERO_CSS, 28, glitter=64, seed=5)
     fs = 1080 / width("Muhammad Hassan", "d", 1); ink = s.shine(1200)
     s.text(56, 132, "Muhammad Hassan", "d", round(fs, 1), ink); s.text(56, 132 + fs * 1.12, "Shahzad", "d", round(fs, 1), ink)
     sky_light(s, 1052, 232, 42)
-    s.text(60, 302, "AI agents with n8n. Vibe-coded websites.", "b", 34, DEEP)
+    s.text(60, 302, "AI Systems Developer", "b", 38, DEEP); s.text(60 + width("AI Systems Developer", "b", 38) + 22, 302, "Agents and automations in n8n", "t", 25, SOFT)
     y = 452; ax, aw = 412, 324; b = y + 59
     subs = [(247, 678, "openai", "OpenAI", "chat model"), (412, 678, "memory", "Memory", "past messages"), (577, 678, "pinecone", "Pinecone", "searches the PDFs")]
     chain = [(692, y, "supabase", "Supabase", "logs the chat"), (872, y, "switch", "Switch", "email wanted?"), (1086, 402, "gmail", "Gmail", "sends the answer"), (1086, 598, "reply", "Reply", "back in the chat")]
@@ -170,7 +170,7 @@ def hero():
     fs = 556 / width("Muhammad", "d", 1); ink = s.shine(640)
     for i, w in enumerate(["Muhammad", "Hassan", "Shahzad"]): s.text(40, 116 + i * fs * 1.12, w, "d", round(fs, 1), ink)
     sky_light(s, 556, 330, 36)
-    s.text(43, 402, "AI agents with n8n.", "b", 36, DEEP); s.text(43, 448, "Vibe-coded websites.", "b", 36, DEEP)
+    s.text(43, 402, "AI Systems Developer", "b", 41, DEEP); s.text(43, 446, "Agents and automations in n8n", "t", 29, SOFT)
     ax, y, aw = 412, 580, 366; b = y + 66
     subs = [(170, 810, "openai", "OpenAI", "model"), (340, 810, "memory", "Memory", "history"), (510, 810, "pinecone", "Pinecone", "PDFs")]
     chain = [(120, 1080, "supabase", "Supabase", "logs it"), (320, 1080, "switch", "Switch", "email?"), (520, 1080, "gmail", "Gmail", "sends it")]
@@ -282,7 +282,7 @@ def feedback():
 SITES = [("portfolio", "hassanshahzad.site"), ("probe", "Probe"), ("resume", "ResumeScreen.AI"), ("vyper", "VYPER")]
 
 def sites():
-    alt = "Screenshots of websites I built with AI assistance: " + ", ".join(n for _, n in SITES) + "."
+    alt = "Screenshots of live projects: " + ", ".join(n for _, n in SITES) + "."
     for name, w, h, fw, y in (("sites.svg", 1200, 500, 560, 50), ("sites-narrow.svg", 640, 470, 520, 44)):
         fh = fw * .625; step = fw + 36; n = len(SITES)
         s = Svg(w, h, alt, f"@keyframes sl{{to{{transform:translateX({-step*n}px)}}}}.sl{{animation:sl {n*9}s linear infinite}}", 28, glitter=30, seed=6)
