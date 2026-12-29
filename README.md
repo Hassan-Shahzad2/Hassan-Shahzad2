@@ -1,39 +1,35 @@
 <p>
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/hero-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
-<img src="assets/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI Systems Developer. Agents and automations in n8n. Five of my workflows take turns building themselves and running: University Counselor, Probe, SOC Memory, Lead Generator and Resume Screening.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/hero-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/hero.svg" width="100%" alt="Muhammad Hassan Shahzad, AI Systems Developer. Agents and automations in n8n. Five of my workflows take turns building themselves and running: University Counselor, Probe, SOC Memory, Lead Generator and Resume Screening.">
 </picture>
 </p>
 
 I'm an AI Systems Developer in Karachi. I design agents, retrieval and automations in n8n, then keep improving them as I learn what breaks. I'm studying Computer Science and I'm open to internships and entry-level AI and automation roles.
 
-<a href="https://hassanshahzad.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-night.svg"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></picture></a>
-<a href="https://hassanshahzad.site/Muhammad_Hassan_Shahzad_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-night.svg"><img src="assets/btn-cv.svg" height="44" alt="CV"></picture></a>
-<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-night.svg"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
-<a href="mailto:contact.hassanshahzad@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-night.svg"><img src="assets/btn-email.svg" height="44" alt="Email me"></picture></a>
+<a href="https://hassanshahzad.site/"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/btn-portfolio.svg" height="46" alt="Portfolio"></a>
+<a href="https://hassanshahzad.site/Muhammad_Hassan_Shahzad_CV.pdf"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/btn-cv.svg" height="46" alt="CV"></a>
+<a href="https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/btn-linkedin.svg" height="46" alt="LinkedIn"></a>
+<a href="mailto:contact.hassanshahzad@gmail.com"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/btn-email.svg" height="46" alt="Email me"></a>
 
 The workflows above are real, drawn from the ones I built. The **University Counselor** answers admission questions from the university's own PDFs and emails the answer if you ask. **[How it works](https://hassanshahzad.site/work/production-rag)** · **[n8n workflow and code](https://github.com/Hassan-Shahzad2/Info_Holder)**
 
-## Probe, an AI that runs the first interview
+## <a href="https://hassanshahzad.site/work/interview-screener"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-probe.svg" height="30" align="top" alt=""></a> Probe, an AI that runs the first interview
 
 Upload a CV and talk to it. Probe asks questions about your own projects, scores each answer and gives recruiters a ranked shortlist. I built it as nine n8n workflows, each with one job, and kept refining them over the months. This is the one that handles a single answer:
 
 <p><a href="https://hassanshahzad.site/work/interview-screener">
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/probe-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/probe-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/probe-night.svg">
-<img src="assets/probe.svg" width="100%" alt="One interview turn in n8n: a webhook receives the answer, Supabase gets the session, Pinecone finds CV details, OpenAI scores it and writes the next question, Supabase saves the turn, and Probe responds. It repeats for every answer.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/probe-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/probe.svg" width="100%" alt="A candidate at a desk is interviewed by an AI on a laptop. Below, one interview turn in n8n: a webhook receives the answer, Supabase gets the session, Pinecone finds CV details, OpenAI scores it and writes the next question, Supabase saves the turn, and Probe responds. It repeats for every answer.">
 </picture>
 </a></p>
 
 **[Try it live](https://probe-app-pi.vercel.app)** · **[Case study](https://hassanshahzad.site/work/interview-screener)** · **[n8n workflows](https://github.com/Hassan-Shahzad2/probe-app/tree/main/n8n)** · **[Code](https://github.com/Hassan-Shahzad2/probe-app)**
 
-## More n8n automations
+## <a href="https://github.com/Hassan-Shahzad2/probe-app/tree/main/n8n"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-n8n.svg" height="30" align="top" alt=""></a> More n8n automations
 
-<a href="https://github.com/Hassan-Shahzad2/Resume_Validator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-resume-night.svg"><img src="assets/art-resume.svg" width="370" align="left" alt="Three resumes are scanned and one is picked"></picture></a>
+<a href="https://github.com/Hassan-Shahzad2/Resume_Validator"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/art-resume.svg" width="370" align="left" alt="Three resumes are scanned and one is picked"></a>
 
 ### AI HR Resume Screening
 
@@ -44,7 +40,7 @@ n8n, Groq, Supabase, Gmail API, React<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Soc_Security"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-soc-night.svg"><img src="assets/art-soc.svg" width="370" align="left" alt="A new incident linking to its nearest past cases"></picture></a>
+<a href="https://github.com/Hassan-Shahzad2/Soc_Security"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/art-soc.svg" width="370" align="left" alt="A new incident linking to its nearest past cases"></a>
 
 ### AI SOC Memory System
 
@@ -55,7 +51,7 @@ n8n, OpenAI embeddings, Pinecone, Supabase<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Job_Helper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-careerpulse-night.svg"><img src="assets/art-careerpulse.svg" width="370" align="left" alt="A pulse running along a line of dots"></picture></a>
+<a href="https://github.com/Hassan-Shahzad2/Job_Helper"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/art-careerpulse.svg" width="370" align="left" alt="A pulse running along a line of dots"></a>
 
 ### CareerPulse AI
 
@@ -66,7 +62,7 @@ n8n, OpenAI, Supabase, Next.js<br>
 
 <br clear="all"><br>
 
-<a href="https://github.com/Hassan-Shahzad2/Feedback_responser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/art-feedback-night.svg"><img src="assets/art-feedback.svg" width="370" align="left" alt="Scattered dots assembling into an envelope"></picture></a>
+<a href="https://github.com/Hassan-Shahzad2/Feedback_responser"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/art-feedback.svg" width="370" align="left" alt="Scattered dots assembling into an envelope"></a>
 
 ### Feedback Autoreply
 
@@ -77,29 +73,25 @@ n8n, Groq, Supabase, Gmail API<br>
 
 <br clear="all"><br>
 
-## Live projects
+## <a href="https://hassanshahzad.site/"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-live.svg" height="30" align="top" alt=""></a> Live projects
 
 My focus is the AI and the workflows behind these. I build the interfaces with the help of AI tools.
 
 <p><a href="https://hassanshahzad.site/">
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/sites-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/sites-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/sites-night.svg">
-<img src="assets/sites.svg" width="100%" alt="Screenshots of my portfolio, Probe, ResumeScreen.AI and VYPER gliding past.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/sites-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/sites.svg" width="100%" alt="Screenshots of my portfolio, Probe, ResumeScreen.AI and VYPER gliding past.">
 </picture>
 </a></p>
 
 **[My portfolio](https://hassanshahzad.site/)** · **[Probe](https://probe-app-pi.vercel.app)** · **[ResumeScreen.AI](https://resume-validator-0wgp.onrender.com/)** · **[Sky & Salah](https://weather-forecast-pro.onrender.com/)** · **[VYPER](https://snakenostalgia.onrender.com)**
 
-## Certificates
+## <a href="https://hassanshahzad.site/certifications"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-certs.svg" height="30" align="top" alt=""></a> Certificates
 
 <p><a href="https://hassanshahzad.site/certifications">
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/certs-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/certs-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/certs-night.svg">
-<img src="assets/certs.svg" width="100%" alt="20+ certificates, including Google AI Professional, AI Fluency for Builders from Anthropic and CodePath, Generative AI Developer from HEC Pakistan, Agentic AI Developer from Pak Angels, Ethics of AI from UNESCO and Intro to Data Science from Cisco.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/certs-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/certs.svg" width="100%" alt="20+ certificates, including Google AI Professional, AI Fluency for Builders from Anthropic and CodePath, Generative AI Developer from HEC Pakistan, Agentic AI Developer from Pak Angels, Ethics of AI from UNESCO and Intro to Data Science from Cisco.">
 </picture>
 </a></p>
 
@@ -109,14 +101,12 @@ From Google, Anthropic × CodePath, UNESCO, Cisco, HEC Pakistan, Pak Angels and 
 - **10Pearls SHINE Internship**, Cohort 10
 - **BS Computer Science**, Iqra University, CGPA 3.75
 
-## Tools I connect
+## <a href="https://hassanshahzad.site/#about"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-tools.svg" height="30" align="top" alt=""></a> Tools I connect
 
 <p>
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/orbit-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/orbit-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/orbit-night.svg">
-<img src="assets/orbit.svg" width="100%" alt="n8n at the centre, surrounded by OpenAI, Pinecone, Supabase, Gmail, Python, Groq, React, Next.js, TypeScript, Flask, PostgreSQL and Whisper.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/orbit-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/orbit.svg" width="100%" alt="n8n at the centre, surrounded by OpenAI, Pinecone, Supabase, Gmail, Python, Groq, React, Next.js, TypeScript, Flask, PostgreSQL and Whisper.">
 </picture>
 </p>
 
@@ -142,9 +132,7 @@ From Google, Anthropic × CodePath, UNESCO, Cisco, HEC Pakistan, Pak Angels and 
 
 <p><a href="mailto:contact.hassanshahzad@gmail.com?subject=Project%20enquiry">
 <picture>
-<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/footer-narrow-night.svg">
-<source media="(max-width: 640px)" srcset="assets/footer-narrow.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/footer-night.svg">
-<img src="assets/footer.svg" width="100%" alt="Got an idea? Let's build it. Email me.">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/footer-narrow.svg">
+<img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/footer.svg" width="100%" alt="Got an idea? Let's build it. Email me.">
 </picture>
 </a></p>
