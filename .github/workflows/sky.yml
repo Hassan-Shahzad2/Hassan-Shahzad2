@@ -1,0 +1,48 @@
+name: Day and night
+
+# Publishes the README artwork to the "live" branch: day versions while the sun
+# is up in Karachi, night versions after dark. The branch keeps a single commit.
+on:
+  schedule:
+    - cron: "23 1 * * *"   # 06:23 in Karachi
+    - cron: "23 13 * * *"  # 18:23 in Karachi
+  push:
+    branches: [main]
+    paths: ["assets/**", ".github/workflows/sky.yml"]
+  workflow_dispatch:
+    inputs:
+      sky:
+        description: Force a version
+        type: choice
+        options: [auto, day, night]
+        default: auto
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: sky
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the sky
+        env:
+          FORCE: ${{ inputs.sky }}
+        run: bash scripts/sky.sh "$FORCE" out
+      - name: Publish
+        run: |
+          cd out
+          git init -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sky: $(cat sky.txt)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+      - name: Keep the schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sky.yml/enable"
