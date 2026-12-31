@@ -99,7 +99,6 @@ From Google, Anthropic × CodePath, UNESCO, Cisco, HEC Pakistan, Pak Angels and 
 
 - **AI Engineering & Automation Internship**, The Techzeen, where I built Probe
 - **10Pearls SHINE Internship**, Cohort 10
-- **BS Computer Science**, Iqra University, CGPA 3.75
 
 ## <a href="https://hassanshahzad.site/#about"><img src="https://raw.githubusercontent.com/Hassan-Shahzad2/Hassan-Shahzad2/live/icon-tools.svg" height="30" align="top" alt=""></a> Tools I connect
 
